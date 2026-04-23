@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目01：数据清洗实战 | Pandas数据分析训练营</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🐼 Pandas训练营</h1>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="project-header">
+            <h1>项目01：数据清洗实战</h1>
+            <p style="color: var(--text-secondary); margin-top: 8px;">处理缺失值、异常值，格式化时间序列，计算总价</p>
+        </div>
+
+        <div class="project-nav">
+            <button class="nav-btn active" onclick="switchTab('learn')">学习</button>
+            <button class="nav-btn" onclick="switchTab('practice')">练习题</button>
+            <button class="nav-btn" onclick="switchTab('review')">复习题</button>
+            <button class="nav-btn" onclick="switchTab('quiz')">测试题</button>
+        </div>
+
+        <!-- 学习内容 -->
+        <div id="tab-learn" class="tab-content">
+            <div class="content-section">
+                <h2>📊 数据集预览</h2>
+                <p>使用 retail_orders.csv 数据集，包含订单ID、产品、数量、价格、地区、日期等信息。</p>
+                
+                <div class="dataset-preview">
+                    <h4>retail_orders.csv（前5行）</h4>
+                    <div id="dataset-retail-orders" data-dataset="retail_orders"></div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🎯 学习目标</h2>
+                <ul style="color: var(--text-secondary); margin-left: 24px; line-height: 2;">
+                    <li>加载CSV数据文件</li>
+                    <li>检查数据的基本信息</li>
+                    <li>识别并处理缺失值</li>
+                    <li>处理异常值</li>
+                    <li>格式化日期时间列</li>
+                    <li>计算新特征（如总价）</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>💻 实战练习</h2>
+                
+                <h3>1. 加载数据</h3>
+                <p>使用 pd.read_csv() 读取CSV文件。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo1" class="code-input">import pandas as pd
+
+# 读取数据
+df = pd.read_csv('retail_orders.csv')
+
+# 查看前5行
+print(df.head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2. 查看数据信息</h3>
+                <p>使用 info() 和 describe() 了解数据概况。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo2" class="code-input"># 查看数据基本信息
+print(df.info())
+
+# 查看统计描述
+print(df.describe())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>3. 检查缺失值</h3>
+                <p>使用 isnull() 或 isna() 检查缺失值。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo3" class="code-input"># 统计每列的缺失值数量
+print(df.isnull().sum())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>4. 处理缺失值</h3>
+                <p>使用 fillna() 填充或 dropna() 删除缺失值。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo4" class="code-input"># 用均值填充 quantity 列
+df['quantity'] = df['quantity'].fillna(df['quantity'].mean())
+
+# 用中位数填充 price 列
+df['price'] = df['price'].fillna(df['price'].median())
+
+# 或者删除包含缺失值的行
+df_clean = df.dropna()
+
+print("缺失值处理完成！")</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>5. 格式化日期</h3>
+                <p>使用 pd.to_datetime() 转换日期格式。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo5" class="code-input"># 转换日期格式
+df['order_date'] = pd.to_datetime(df['order_date'])
+
+# 提取月份
+df['month'] = df['order_date'].dt.month
+
+print(df[['order_date', 'month']].head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>6. 计算总价</h3>
+                <p>创建新列 total = quantity × price。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo6" class="code-input"># 计算订单总价
+df['total'] = df['quantity'] * df['price']
+
+print(df[['product', 'quantity', 'price', 'total']].head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习题 -->
+        <div id="tab-practice" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>✏️ 编程练习题（8道）</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第1题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        使用 pd.read_csv() 读取 'retail_orders.csv' 文件，保存到变量 df 中。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-1')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-1')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-1" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-1" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-1" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第2题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        查看 df 的前 10 行数据。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-2')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-2')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-2" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-2" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-2" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>print(df.head(10))</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第3题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        使用 df.info() 查看数据的基本信息。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-3')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-3')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-3" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-3" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-3" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>print(df.info())</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第4题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        统计每列的缺失值数量。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-4')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-4')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-4" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-4" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-4" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>print(df.isnull().sum())</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第5题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        用 0 填充 quantity 列的缺失值。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-5')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-5')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-5" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-5" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-5" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['quantity'] = df['quantity'].fillna(0)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第6题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        删除包含缺失值的所有行。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-6')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-6')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-6" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-6" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-6" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df = df.dropna()</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第7题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        将 order_date 列转换为日期时间格式。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-7')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-7')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-7" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-7" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-7" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['order_date'] = pd.to_datetime(df['order_date'])</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第8题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        创建新列 total，计算每个订单的总价（quantity × price）。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e1-8')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e1-8')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e1-8" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e1-8" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e1-8" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total'] = df['quantity'] * df['price']</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 复习题 -->
+        <div id="tab-review" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>📝 复习题</h2>
+                <div id="review-quiz">
+                    <div class="quiz-card" id="quiz-r1">
+                        <div class="quiz-question">1. 在 Pandas 中，用于读取 CSV 文件的函数是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r1', 0, false)">A. pd.read_excel()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 1, true)" data-correct="true">B. pd.read_csv()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 2, false)">C. pd.read_json()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 3, false)">D. pd.read_sql()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r2">
+                        <div class="quiz-question">2. 下列哪个方法用于检查缺失值？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r2', 0, true)" data-correct="true">A. df.isnull()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 1, false)">B. df.dropna()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 2, false)">C. df.fillna()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 3, false)">D. df.describe()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r3">
+                        <div class="quiz-question">3. df.dropna() 的作用是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r3', 0, false)">A. 填充缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 1, true)" data-correct="true">B. 删除包含缺失值的行</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 2, false)">C. 检查缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 3, false)">D. 统计缺失值</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r4">
+                        <div class="quiz-question">4. 用于转换日期格式的函数是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r4', 0, false)">A. pd.Date()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 1, true)" data-correct="true">B. pd.to_datetime()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 2, false)">C. pd.convert_date()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 3, false)">D. pd.date_format()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r5">
+                        <div class="quiz-question">5. df['A'] * df['B'] 可以用来？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5', 0, false)">A. 相加两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 1, true)" data-correct="true">B. 相乘两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 2, false)">C. 相除两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 3, false)">D. 相减两列</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测试题 -->
+        <div id="tab-quiz" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>🎯 测试题</h2>
+                <div id="final-quiz">
+                    <div class="quiz-card" id="quiz-q1">
+                        <div class="quiz-question">1. df.head(10) 会显示多少行数据？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q1', 0, false)">A. 5行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 1, true)" data-correct="true">B. 10行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 2, false)">C. 全部行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 3, false)">D. 第一行</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q2">
+                        <div class="quiz-question">2. 用均值填充缺失值的正确写法是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q2', 0, true)" data-correct="true">A. df['col'].fillna(df['col'].mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 1, false)">B. df['col'].fillna(mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 2, false)">C. df.fillna(mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 3, false)">D. df['col'].mean().fillna()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q3">
+                        <div class="quiz-question">3. df.describe() 不包含以下哪个统计量？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q3', 0, false)">A. 均值</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 1, false)">B. 标准差</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 2, true)" data-correct="true">C. 中位数</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 3, false)">D. 最小值</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q4">
+                        <div class="quiz-question">4. 从日期列提取年份的正确方法是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q4', 0, false)">A. df['date'].year</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 1, true)" data-correct="true">B. df['date'].dt.year</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 2, false)">C. dt.year(df['date'])</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 3, false)">D. df['date'].get_year()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q5">
+                        <div class="quiz-question">5. 下列关于数据清洗的说法，错误的是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5', 0, false)">A. 缺失值需要处理</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 1, false)">B. 异常值需要注意</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 2, false)">C. 日期格式需要统一</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 3, true)" data-correct="true">D. 数据清洗后就不会有问题了</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Pandas数据分析训练营 | 学练测评，全面成长</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

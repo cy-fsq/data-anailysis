@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目06: A/B测试分析 | Pandas数据分析训练营</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🐼 Pandas训练营</h1>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="project-header">
+            <h1>项目06: A/B测试分析</h1>
+            <p style="color: var(--text-secondary); margin-top: 8px;">对比对照组与实验组，统计转化差异，验证实验效果</p>
+        </div>
+
+        <div class="project-nav">
+            <button class="nav-btn active" onclick="switchTab('learn')">学习</button>
+            <button class="nav-btn" onclick="switchTab('practice')">练习题</button>
+            <button class="nav-btn" onclick="switchTab('review')">复习题</button>
+            <button class="nav-btn" onclick="switchTab('quiz')">测试题</button>
+        </div>
+
+        <!-- 学习内容 -->
+        <div id="tab-learn" class="tab-content">
+            <div class="content-section">
+                <h2>📊 数据集预览</h2>
+                <p>使用 ab_test 数据集，包含用户ID、实验组别、转化情况、消费金额、点击量等信息。</p>
+                
+                <div class="dataset-preview">
+                    <h4>ab_test.csv（前5行）</h4>
+                    <div id="dataset-ab_test" data-dataset="ab_test"></div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🎯 学习目标</h2>
+                <ul style="color: var(--text-secondary); margin-left: 24px; line-height: 2;">
+                    <li>读取并了解A/B测试数据结构</li>
+                    <li>按实验组别分组统计关键指标</li>
+                    <li>计算转化率、平均消费等统计量</li>
+                    <li>对比两组表现差异</li>
+                    <li>筛选特定用户群体分析</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>💻 实战练习</h2>
+                
+                <h3>1. 加载数据</h3>
+                <p>首先读取A/B测试数据集。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo1" class="code-input">import pandas as pd
+
+df = pd.read_csv('ab_test.csv')
+print(df.head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2. 按组统计基础信息</h3>
+                <p>使用 groupby 按实验组别分组查看。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo2" class="code-input">group_stats = df.groupby('group').agg(
+    total_users=('user_id', 'count'),
+    total_conversion=('conversion', 'sum'),
+    avg_spent=('spent', 'mean'),
+    total_clicks=('clicks', 'sum')
+)
+
+print(group_stats)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>3. 计算转化率</h3>
+                <p>转化率 = 转化用户数 / 总用户数。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo3" class="code-input">conversion_rate = df.groupby('group')['conversion'].mean()
+print(conversion_rate)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>4. 计算两组消费差异</h3>
+                <p>比较对照组和实验组的平均消费。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo4" class="code-input">control_spent = df[df['group'] == 'control']['spent'].mean()
+treatment_spent = df[df['group'] == 'treatment']['spent'].mean()
+diff = treatment_spent - control_spent
+
+print(f"对照组平均消费: {control_spent:.2f}")
+print(f"实验组平均消费: {treatment_spent:.2f}")
+print(f"差异: {diff:.2f}")</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>5. 筛选高点击用户</h3>
+                <p>查看点击量大于10的用户表现。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo5" class="code-input">high_click = df[df['clicks'] > 10]
+high_click_stats = high_click.groupby('group').agg(
+    count=('user_id', 'count'),
+    conversion_rate=('conversion', 'mean')
+)
+
+print(high_click_stats)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习题 -->
+        <div id="tab-practice" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>✏️ 编程练习题（8道）</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第1题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        读取 ab_test.csv 文件，保存到变量 df 中。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-1')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-1')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-1" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-1" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-1" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>import pandas as pd
+
+df = pd.read_csv('ab_test.csv')</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第2题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        查看数据的基本信息。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-2')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-2')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-2" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-2" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-2" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>print(df.info())</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第3题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算数据的统计描述。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-3')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-3')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-3" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-3" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-3" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>print(df.describe())</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第4题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        按 group 分组，统计每组的用户数量。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-4')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-4')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-4" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-4" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-4" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>user_count = df.groupby('group')['user_id'].count()
+print(user_count)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第5题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算每组的平均转化情况（conversion 的均值）。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-5')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-5')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-5" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-5" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-5" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>conversion_mean = df.groupby('group')['conversion'].mean()
+print(conversion_mean)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第6题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算每组的消费总额（spent 的总和）。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-6')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-6')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-6" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-6" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-6" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>total_spent = df.groupby('group')['spent'].sum()
+print(total_spent)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第7题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        筛选出 conversion 等于 1 的用户，并统计他们的平均 clicks。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-7')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-7')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-7" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-7" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-7" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>converted_users = df[df['conversion'] == 1]
+avg_clicks = converted_users['clicks'].mean()
+print(avg_clicks)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第8题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算实验组（treatment）的平均消费减去对照组（control）的平均消费，得到差异值。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e6-8')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e6-8')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e6-8" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e6-8" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e6-8" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>control = df[df['group'] == 'control']['spent'].mean()
+treatment = df[df['group'] == 'treatment']['spent'].mean()
+diff = treatment - control
+print(diff)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 复习题 -->
+        <div id="tab-review" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>📝 复习题</h2>
+                <div id="review-quiz">
+                    <div class="quiz-card" id="quiz-r6-1">
+                        <div class="quiz-question">1. 在Pandas中，用于按列分组的方法是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r6-1', 0, false)">A. df.split()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 1, true)" data-correct="true">B. df.groupby()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 2, false)">C. df.filter()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 3, false)">D. df.sort()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r6-2">
+                        <div class="quiz-question">2. 以下哪个方法可以同时进行多个聚合操作？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r6-2', 0, true)" data-correct="true">A. .agg()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 1, false)">B. .sum()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 2, false)">C. .mean()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 3, false)">D. .count()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r6-3">
+                        <div class="quiz-question">3. 筛选满足条件的行应该使用？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r6-3', 0, true)" data-correct="true">A. df[条件]</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 1, false)">B. df.select()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 2, false)">C. df.query()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 3, false)">D. df.find()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r6-4">
+                        <div class="quiz-question">4. 计算平均值的方法是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r6-4', 0, false)">A. .sum()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 1, true)" data-correct="true">B. .mean()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 2, false)">C. .median()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 3, false)">D. .count()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r6-5">
+                        <div class="quiz-question">5. 在A/B测试中，treatment组通常是指？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r6-5', 0, false)">A. 对照组</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 1, true)" data-correct="true">B. 实验组</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 2, false)">C. 测试组</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 3, false)">D. 空白组</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测试题 -->
+        <div id="tab-quiz" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>🎯 测试题</h2>
+                <div id="final-quiz">
+                    <div class="quiz-card" id="quiz-q6-1">
+                        <div class="quiz-question">1. df.groupby('group').agg({'user_id': 'count'}) 会做什么？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q6-1', 0, false)">A. 计算每组的用户ID总和</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 1, true)" data-correct="true">B. 统计每组的用户数量</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 2, false)">C. 计算用户ID的平均值</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 3, false)">D. 对用户ID进行排序</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q6-2">
+                        <div class="quiz-question">2. 转化率通常怎么计算？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q6-2', 0, true)" data-correct="true">A. 转化用户数 / 总用户数</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 1, false)">B. 总用户数 / 转化用户数</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 2, false)">C. 点击数 / 用户数</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 3, false)">D. 消费金额 / 用户数</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q6-3">
+                        <div class="quiz-question">3. 筛选 'group' 列等于 'treatment' 的数据，正确的写法是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q6-3', 0, true)" data-correct="true">A. df[df['group'] == 'treatment']</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 1, false)">B. df['group'] == 'treatment'</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 2, false)">C. df.filter(group='treatment')</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 3, false)">D. df.select(group='treatment')</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q6-4">
+                        <div class="quiz-question">4. 以下哪个聚合函数会返回总和？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q6-4', 0, true)" data-correct="true">A. .sum()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 1, false)">B. .mean()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 2, false)">C. .count()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 3, false)">D. .median()</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q6-5">
+                        <div class="quiz-question">5. 在A/B测试中，比较两组表现时，以下说法正确的是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q6-5', 0, false)">A. 只看样本量即可</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 1, false)">B. 只看转化率即可</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 2, true)" data-correct="true">C. 需要综合转化率、消费、点击等多个指标</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 3, false)">D. 只看消费金额即可</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Pandas数据分析训练营 | 学练测评，全面成长</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

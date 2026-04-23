@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目05：销售数据可视化 | Pandas数据分析训练营</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🐼 Pandas训练营</h1>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="project-header">
+            <h1>项目05：销售数据可视化</h1>
+            <p style="color: var(--text-secondary); margin-top: 8px;">学习数据可视化基础，理解数据洞察</p>
+        </div>
+
+        <div class="project-nav">
+            <button class="nav-btn active" onclick="switchTab('learn')">学习</button>
+            <button class="nav-btn" onclick="switchTab('practice')">练习题</button>
+            <button class="nav-btn" onclick="switchTab('review')">复习题</button>
+            <button class="nav-btn" onclick="switchTab('quiz')">测试题</button>
+        </div>
+
+        <div id="tab-learn" class="tab-content">
+            <div class="content-section">
+                <h2>📊 数据集预览</h2>
+                <p>使用 retail_orders 数据集，为可视化做准备。</p>
+                
+                <div class="dataset-preview">
+                    <h4>retail_orders.csv（前5行）</h4>
+                    <div id="dataset-retail-orders" data-dataset="retail_orders"></div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🎯 学习目标</h2>
+                <ul style="color: var(--text-secondary); margin-left: 24px; line-height: 2;">
+                    <li>理解数据可视化的重要性</li>
+                    <li>学习准备可视化数据</li>
+                    <li>掌握数据聚合与排序</li>
+                    <li>理解图表类型选择</li>
+                    <li>培养数据洞察力</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>💻 实战练习</h2>
+                
+                <h3>1. 准备数据：计算总销售额</h3>
+                <p>为可视化计算关键指标。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo1" class="code-input">import pandas as pd
+
+# 读取数据
+df = pd.read_csv('retail_orders.csv')
+
+# 计算总销售额
+df['total_sales'] = df['quantity'] * df['price']
+
+print('数据预览：')
+print(df[['product', 'quantity', 'price', 'total_sales']].head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2. 按产品汇总销售</h3>
+                <p>准备柱状图数据：计算各产品的总销售额。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo2" class="code-input"># 计算每个产品的总销售额
+df['total_sales'] = df['quantity'] * df['price']
+product_sales = df.groupby('product')['total_sales'].sum()
+
+print('各产品销售总额：')
+print(product_sales.sort_values(ascending=False))</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>3. 按地区分析销售</h3>
+                <p>准备饼图数据：比较不同地区的销售。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo3" class="code-input"># 计算每个地区的销售
+df['total_sales'] = df['quantity'] * df['price']
+region_sales = df.groupby('region')['total_sales'].sum()
+
+print('各地区销售：')
+print(region_sales)
+print('\n销售占比：')
+print(region_sales / region_sales.sum() * 100)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>4. 找出销售趋势 - 排序</h3>
+                <p>准备线图数据：识别关键趋势。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo4" class="code-input"># 按销量排序，找到最受欢迎的产品
+df['total_sales'] = df['quantity'] * df['price']
+product_qty = df.groupby('product')['quantity'].sum().sort_values(ascending=False)
+
+print('产品销量排行：')
+print(product_qty)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>5. 计算关键统计指标</h3>
+                <p>准备统计数据，理解数据分布。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo5" class="code-input"># 计算价格和数量的描述统计
+print('数量统计：')
+print(df['quantity'].describe())
+print('\n价格统计：')
+print(df['price'].describe())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>6. 分析产品与地区组合</h3>
+                <p>准备热力图数据：二维交叉分析。</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">代码编辑器</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-demo6" class="code-input"># 创建产品与地区的交叉表
+df['total_sales'] = df['quantity'] * df['price']
+cross_sales = df.groupby(['product', 'region'])['total_sales'].sum().unstack()
+
+print('产品地区销售矩阵：')
+print(cross_sales)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-practice" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>✏️ 编程练习题（8道）</h2>
+                
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第1题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算每行的总销售额 (quantity × price)。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-1')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-1')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-1" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-1" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-1" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total_sales'] = df['quantity'] * df['price']
+print(df[['product', 'quantity', 'price', 'total_sales']].head())</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第2题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算整个数据集的总销售额。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-2')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-2')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-2" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-2" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-2" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total_sales'] = df['quantity'] * df['price']
+total = df['total_sales'].sum()
+print(f'总销售额: {total}')</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第3题</span>
+                        <span class="exercise-difficulty difficulty-easy">简单</span>
+                    </div>
+                    <div class="exercise-question">
+                        找出销售额最高的产品。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-3')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-3')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-3" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-3" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-3" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total_sales'] = df['quantity'] * df['price']
+product_sales = df.groupby('product')['total_sales'].sum()
+top_product = product_sales.idxmax()
+print(f'销售额最高的产品: {top_product}, 销售额: {product_sales.max()}')</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第4题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算每个地区的平均单价。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-4')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-4')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-4" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-4" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-4" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>region_avg_price = df.groupby('region')['price'].mean()
+print('各地区平均单价：')
+print(region_avg_price)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第5题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        找出销售数量最多的订单。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-5')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-5')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-5" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-5" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-5" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>max_qty_order = df.loc[df['quantity'].idxmax()]
+print('销量最高的订单：')
+print(max_qty_order[['order_id', 'product', 'quantity', 'price']])</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第6题</span>
+                        <span class="exercise-difficulty difficulty-medium">中等</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算各产品的销售数量和平均单价。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-6')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-6')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-6" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-6" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-6" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>product_stats = df.groupby('product').agg({
+    'quantity': 'sum',
+    'price': 'mean'
+})
+print('产品统计：')
+print(product_stats)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第7题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        计算每个产品在不同地区的销售占比。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-7')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-7')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-7" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-7" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-7" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total_sales'] = df['quantity'] * df['price']
+product_region = df.groupby(['product', 'region'])['total_sales'].sum()
+product_total = df.groupby('product')['total_sales'].sum()
+percentage = product_region / product_total * 100
+print('产品地区销售占比：')
+print(percentage)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-number">第8题</span>
+                        <span class="exercise-difficulty difficulty-hard">困难</span>
+                    </div>
+                    <div class="exercise-question">
+                        创建一个汇总表，显示每个产品的总销量、总销售额、平均价格。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">你的代码</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-primary" onclick="submitExercise('e5-8')">提交答案</button>
+                                <button class="btn btn-secondary" onclick="showAnswer('e5-8')">查看答案</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-e5-8" class="code-input" placeholder="在这里编写你的代码..."></textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-e5-8" class="output-box">点击"提交答案"自动评分...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="answer-e5-8" class="answer-section">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>df['total_sales'] = df['quantity'] * df['price']
+product_summary = df.groupby('product').agg({
+    'quantity': 'sum',
+    'total_sales': 'sum',
+    'price': 'mean'
+})
+print('产品销售汇总：')
+print(product_summary)</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-review" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>📝 复习题</h2>
+                <div id="review-quiz">
+                    <div class="quiz-card" id="quiz-r5-1">
+                        <div class="quiz-question">1. 要比较不同类别的数值大小，最适合使用什么图表？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5-1', 0, true)" data-correct="true">A. 柱状图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-1', 1, false)">B. 散点图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-1', 2, false)">C. 饼图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-1', 3, false)">D. 热力图</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r5-2">
+                        <div class="quiz-question">2. 显示各部分占整体的比例，使用什么图表最清晰？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5-2', 0, false)">A. 柱状图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-2', 1, false)">B. 折线图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-2', 2, true)" data-correct="true">C. 饼图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-2', 3, false)">D. 箱线图</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r5-3">
+                        <div class="quiz-question">3. 在 Pandas 中，.unstack() 方法的作用是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5-3', 0, false)">A. 删除缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r5-3', 1, true)" data-correct="true">B. 将行索引转为列，创建宽格式</div>
+                            <div class="quiz-option" onclick="selectOption('r5-3', 2, false)">C. 排序数据</div>
+                            <div class="quiz-option" onclick="selectOption('r5-3', 3, false)">D. 计算累积和</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r5-4">
+                        <div class="quiz-question">4. .idxmax() 方法返回什么？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5-4', 0, true)" data-correct="true">A. 最大值对应的索引</div>
+                            <div class="quiz-option" onclick="selectOption('r5-4', 1, false)">B. 最大值本身</div>
+                            <div class="quiz-option" onclick="selectOption('r5-4', 2, false)">C. 最大值的位置</div>
+                            <div class="quiz-option" onclick="selectOption('r5-4', 3, false)">D. 最大值的计数</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-r5-5">
+                        <div class="quiz-question">5. 要分析两个变量之间的关系，使用什么图表？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('r5-5', 0, false)">A. 饼图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-5', 1, false)">B. 条形图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-5', 2, false)">C. 箱线图</div>
+                            <div class="quiz-option" onclick="selectOption('r5-5', 3, true)" data-correct="true">D. 散点图</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-quiz" class="tab-content" style="display: none;">
+            <div class="content-section">
+                <h2>🎯 测试题</h2>
+                <div id="final-quiz">
+                    <div class="quiz-card" id="quiz-q5-1">
+                        <div class="quiz-question">1. 显示数据随时间变化的趋势，使用什么图表最合适？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5-1', 0, false)">A. 饼图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-1', 1, true)" data-correct="true">B. 折线图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-1', 2, false)">C. 散点图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-1', 3, false)">D. 箱线图</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q5-2">
+                        <div class="quiz-question">2. 查看数据的分布、中位数、四分位数，使用什么图表？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5-2', 0, false)">A. 饼图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-2', 1, false)">B. 直方图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-2', 2, true)" data-correct="true">C. 箱线图</div>
+                            <div class="quiz-option" onclick="selectOption('q5-2', 3, false)">D. 折线图</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q5-3">
+                        <div class="quiz-question">3. df.groupby('col').agg({'a': 'sum', 'b': 'mean'}) 的含义是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5-3', 0, true)" data-correct="true">A. 按 col 分组，计算 a 的总和和 b 的均值</div>
+                            <div class="quiz-option" onclick="selectOption('q5-3', 1, false)">B. 按 col 分组，计算 a 和 b 的总和</div>
+                            <div class="quiz-option" onclick="selectOption('q5-3', 2, false)">C. 按 col 分组，计算 a 和 b 的均值</div>
+                            <div class="quiz-option" onclick="selectOption('q5-3', 3, false)">D. 按 col 分组，计算 a 和 b 的总和和均值</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q5-4">
+                        <div class="quiz-question">4. 哪一种是数据可视化的最佳实践？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5-4', 0, false)">A. 使用尽可能多的颜色</div>
+                            <div class="quiz-option" onclick="selectOption('q5-4', 1, false)">B. 使用3D效果让图表更炫酷</div>
+                            <div class="quiz-option" onclick="selectOption('q5-4', 2, true)" data-correct="true">C. 保持简洁，清晰传达数据</div>
+                            <div class="quiz-option" onclick="selectOption('q5-4', 3, false)">D. 尽量添加装饰元素</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-card" id="quiz-q5-5">
+                        <div class="quiz-question">5. 在准备可视化数据时，最重要的是？</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption('q5-5', 0, false)">A. 数据格式花哨</div>
+                            <div class="quiz-option" onclick="selectOption('q5-5', 1, true)" data-correct="true">B. 数据聚合正确，适合图表类型</div>
+                            <div class="quiz-option" onclick="selectOption('q5-5', 2, false)">C. 数据越多越好</div>
+                            <div class="quiz-option" onclick="selectOption('q5-5', 3, false)">D. 数据中包含所有细节</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Pandas数据分析训练营 | 学练测评，全面成长</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
