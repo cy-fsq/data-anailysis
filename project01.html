@@ -53,149 +53,230 @@
                 </ul>
             </div>
 
+            <!-- 知识点讲解 -->
             <div class="content-section">
-                <h2>💻 实战练习</h2>
+                <h2>📚 知识点讲解</h2>
                 
-                <h3>1. 加载数据</h3>
-                <p>使用 pd.read_csv() 读取CSV文件。</p>
+                <div class="knowledge-card">
+                    <h3>什么是数据清洗？</h3>
+                    <div class="knowledge-content">
+                        <p>数据清洗（Data Cleaning）是指发现并纠正数据文件中可识别的错误的最后一道程序，包括检查数据一致性，处理无效值和缺失值等。</p>
+                        <p><strong>为什么需要数据清洗？</strong></p>
+                        <ul>
+                            <li>现实数据通常是不完整的（缺少值）、可能有噪声（错误值）</li>
+                            <li>数据清洗确保数据分析结果的准确性和可靠性</li>
+                            <li>好的数据清洗可以提高模型的性能和预测准确度</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>数据清洗通常占用数据分析项目的60-80%的时间，不要轻视！
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ 常见错误：</strong>不要过度清洗！删除太多数据可能会丢失重要信息。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <h3>一、数据清洗前的准备</h3>
+                    
+                    <div class="sub-section">
+                        <h4>1.1 导入必要工具库</h4>
+                        <p>学习导入 Pandas 和 NumPy 库</p>
+                        <div class="code-block">
+                            <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+<span class="keyword">import</span> <span class="function">numpy</span> <span class="keyword">as</span> np</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>1.2 读取原始数据</h4>
+                        <p>使用 pd.read_csv() 读取 CSV 文件</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 读取CSV文件</span>
+df = pd.read_csv(<span class="string">'retail_orders.csv'</span>)
+
+<span class="comment"># 查看前5行数据</span>
+<span class="function">print</span>(df.head())</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>1.3 初步了解数据</h4>
+                        <p>使用4个关键命令快速认识数据</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 查看数据基本信息</span>
+<span class="function">print</span>(df.info())
+
+<span class="comment"># 查看统计描述</span>
+<span class="function">print</span>(df.describe())
+
+<span class="comment"># 查看数据形状</span>
+<span class="function">print</span>(df.shape)
+
+<span class="comment"># 查看列名</span>
+<span class="function">print</span>(df.columns)</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <h3>二、数据清洗核心流程</h3>
+                    
+                    <div class="sub-section">
+                        <h4>2.1 处理缺失值</h4>
+                        <p>缺失值是数据分析中常见的问题，需要特别处理。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 检查每列的缺失值数量</span>
+<span class="function">print</span>(df.isnull().sum())
+
+<span class="comment"># 用均值填充数值型列</span>
+df[<span class="string">'quantity'</span>] = df[<span class="string">'quantity'</span>].fillna(df[<span class="string">'quantity'</span>].mean())
+
+<span class="comment"># 用中位数填充价格列</span>
+df[<span class="string">'price'</span>] = df[<span class="string">'price'</span>].fillna(df[<span class="string">'price'</span>].median())
+
+<span class="comment"># 删除包含缺失值的行</span>
+df_clean = df.dropna()
+
+<span class="comment"># 用特定值填充</span>
+df[<span class="string">'quantity'</span>] = df[<span class="string">'quantity'</span>].fillna(<span class="number">0</span>)</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>对于缺失值的处理策略需要根据业务场景决定，常用方法包括：删除、均值/中位数填充、众数填充、插值法等。
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.2 处理重复值</h4>
+                        <p>删除完全相同的行，避免重复统计</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 检查重复行数</span>
+<span class="function">print</span>(df.duplicated().sum())
+
+<span class="comment"># 删除重复行</span>
+df = df.drop_duplicates()
+
+<span class="comment"># 检查删除后的形状</span>
+<span class="function">print</span>(df.shape)</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.3 格式化日期时间</h4>
+                        <p>将字符串转换为日期格式，便于时间序列分析</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 转换日期格式</span>
+df[<span class="string">'order_date'</span>] = pd.to_datetime(df[<span class="string">'order_date'</span>])
+
+<span class="comment"># 提取年份</span>
+df[<span class="string">'year'</span>] = df[<span class="string">'order_date'</span>].dt.year
+
+<span class="comment"># 提取月份</span>
+df[<span class="string">'month'</span>] = df[<span class="string">'order_date'</span>].dt.month
+
+<span class="comment"># 提取星期几</span>
+df[<span class="string">'weekday'</span>] = df[<span class="string">'order_date'</span>].dt.weekday
+
+<span class="function">print</span>(df[[<span class="string">'order_date'</span>, <span class="string">'year'</span>, <span class="string">'month'</span>]].head())</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.4 计算新特征</h4>
+                        <p>通过现有特征计算新特征，如总价</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 计算订单总价</span>
+df[<span class="string">'total'</span>] = df[<span class="string">'quantity'</span>] * df[<span class="string">'price'</span>]
+
+<span class="comment"># 计算单价（如果需要）</span>
+df[<span class="string">'unit_price'</span>] = df[<span class="string">'price'</span>] / df[<span class="string">'quantity'</span>]
+
+<span class="function">print</span>(df[[<span class="string">'product'</span>, <span class="string">'quantity'</span>, <span class="string">'price'</span>, <span class="string">'total'</span>]].head())</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 总代码运行框 -->
+            <div class="content-section">
+                <h2>💻 代码实战</h2>
+                <p>在下方代码编辑器中编写并运行完整的数据清洗代码：</p>
                 <div class="code-editor-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">01-cleaning/main.py</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
+                            <textarea id="code-main" class="code-input"># 数据清洗实战
+# 请在这里编写完整的数据清洗代码
 
-# 读取数据
-df = pd.read_csv('retail_orders.csv')
+# 1. 导入必要的库
 
-# 查看前5行
+
+# 2. 读取数据
+
+
+# 3. 查看数据基本信息
+
+
+# 4. 检查并处理缺失值
+
+
+# 5. 处理重复值
+
+
+# 6. 格式化日期
+
+
+# 7. 计算总价
+
+
+# 8. 输出处理后的数据
+print("数据清洗完成！")
 print(df.head())</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-main" class="output-box">点击"运行代码"按钮执行</div>
                         </div>
                     </div>
                 </div>
+                <div id="reference-main" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
 
-                <h3>2. 查看数据信息</h3>
-                <p>使用 info() 和 describe() 了解数据概况。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input"># 查看数据基本信息
-print(df.info())
+<span class="comment"># 读取数据</span>
+df = pd.read_csv(<span class="string">'retail_orders.csv'</span>)
 
-# 查看统计描述
-print(df.describe())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+<span class="comment"># 查看数据基本信息</span>
+<span class="function">print</span>(<span class="string">"数据形状:"</span>, df.shape)
+<span class="function">print</span>(df.info())
 
-                <h3>3. 检查缺失值</h3>
-                <p>使用 isnull() 或 isna() 检查缺失值。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input"># 统计每列的缺失值数量
-print(df.isnull().sum())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+<span class="comment"># 检查缺失值</span>
+<span class="function">print</span>(<span class="string">"\n缺失值统计:"</span>)
+<span class="function">print</span>(df.isnull().sum())
 
-                <h3>4. 处理缺失值</h3>
-                <p>使用 fillna() 填充或 dropna() 删除缺失值。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input"># 用均值填充 quantity 列
-df['quantity'] = df['quantity'].fillna(df['quantity'].mean())
+<span class="comment"># 处理缺失值</span>
+df[<span class="string">'quantity'</span>] = df[<span class="string">'quantity'</span>].fillna(df[<span class="string">'quantity'</span>].mean())
+df[<span class="string">'price'</span>] = df[<span class="string">'price'</span>].fillna(df[<span class="string">'price'</span>].median())
 
-# 用中位数填充 price 列
-df['price'] = df['price'].fillna(df['price'].median())
+<span class="comment"># 处理重复值</span>
+df = df.drop_duplicates()
 
-# 或者删除包含缺失值的行
-df_clean = df.dropna()
+<span class="comment"># 格式化日期</span>
+df[<span class="string">'order_date'</span>] = pd.to_datetime(df[<span class="string">'order_date'</span>])
+df[<span class="string">'month'</span>] = df[<span class="string">'order_date'</span>].dt.month
 
-print("缺失值处理完成！")</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+<span class="comment"># 计算总价</span>
+df[<span class="string">'total'</span>] = df[<span class="string">'quantity'</span>] * df[<span class="string">'price'</span>]
 
-                <h3>5. 格式化日期</h3>
-                <p>使用 pd.to_datetime() 转换日期格式。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input"># 转换日期格式
-df['order_date'] = pd.to_datetime(df['order_date'])
-
-# 提取月份
-df['month'] = df['order_date'].dt.month
-
-print(df[['order_date', 'month']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3>6. 计算总价</h3>
-                <p>创建新列 total = quantity × price。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo6" class="code-input"># 计算订单总价
-df['total'] = df['quantity'] * df['price']
-
-print(df[['product', 'quantity', 'price', 'total']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
+<span class="function">print</span>(<span class="string">"\n数据清洗完成！"</span>)
+<span class="function">print</span>(df.head())</pre>
                     </div>
                 </div>
             </div>
@@ -482,51 +563,56 @@ df = pd.read_csv('retail_orders.csv')</pre>
                     <div class="quiz-card" id="quiz-r1">
                         <div class="quiz-question">1. 在 Pandas 中，用于读取 CSV 文件的函数是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r1', 0, false)">A. pd.read_excel()</div>
-                            <div class="quiz-option" onclick="selectOption('r1', 1, true)" data-correct="true">B. pd.read_csv()</div>
-                            <div class="quiz-option" onclick="selectOption('r1', 2, false)">C. pd.read_json()</div>
-                            <div class="quiz-option" onclick="selectOption('r1', 3, false)">D. pd.read_sql()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 0, false, 'B')">A. pd.read_excel()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 1, true, 'B')" data-correct="true">B. pd.read_csv()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 2, false, 'B')">C. pd.read_json()</div>
+                            <div class="quiz-option" onclick="selectOption('r1', 3, false, 'B')">D. pd.read_sql()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r2">
                         <div class="quiz-question">2. 下列哪个方法用于检查缺失值？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2', 0, true)" data-correct="true">A. df.isnull()</div>
-                            <div class="quiz-option" onclick="selectOption('r2', 1, false)">B. df.dropna()</div>
-                            <div class="quiz-option" onclick="selectOption('r2', 2, false)">C. df.fillna()</div>
-                            <div class="quiz-option" onclick="selectOption('r2', 3, false)">D. df.describe()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 0, true, 'A')" data-correct="true">A. df.isnull()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 1, false, 'A')">B. df.dropna()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 2, false, 'A')">C. df.fillna()</div>
+                            <div class="quiz-option" onclick="selectOption('r2', 3, false, 'A')">D. df.describe()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r3">
                         <div class="quiz-question">3. df.dropna() 的作用是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3', 0, false)">A. 填充缺失值</div>
-                            <div class="quiz-option" onclick="selectOption('r3', 1, true)" data-correct="true">B. 删除包含缺失值的行</div>
-                            <div class="quiz-option" onclick="selectOption('r3', 2, false)">C. 检查缺失值</div>
-                            <div class="quiz-option" onclick="selectOption('r3', 3, false)">D. 统计缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 0, false, 'B')">A. 填充缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 1, true, 'B')" data-correct="true">B. 删除包含缺失值的行</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 2, false, 'B')">C. 检查缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r3', 3, false, 'B')">D. 统计缺失值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r4">
                         <div class="quiz-question">4. 用于转换日期格式的函数是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4', 0, false)">A. pd.Date()</div>
-                            <div class="quiz-option" onclick="selectOption('r4', 1, true)" data-correct="true">B. pd.to_datetime()</div>
-                            <div class="quiz-option" onclick="selectOption('r4', 2, false)">C. pd.convert_date()</div>
-                            <div class="quiz-option" onclick="selectOption('r4', 3, false)">D. pd.date_format()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 0, false, 'B')">A. pd.Date()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 1, true, 'B')" data-correct="true">B. pd.to_datetime()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 2, false, 'B')">C. pd.convert_date()</div>
+                            <div class="quiz-option" onclick="selectOption('r4', 3, false, 'B')">D. pd.date_format()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r5">
                         <div class="quiz-question">5. df['A'] * df['B'] 可以用来？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r5', 0, false)">A. 相加两列</div>
-                            <div class="quiz-option" onclick="selectOption('r5', 1, true)" data-correct="true">B. 相乘两列</div>
-                            <div class="quiz-option" onclick="selectOption('r5', 2, false)">C. 相除两列</div>
-                            <div class="quiz-option" onclick="selectOption('r5', 3, false)">D. 相减两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 0, false, 'B')">A. 相加两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 1, true, 'B')" data-correct="true">B. 相乘两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 2, false, 'B')">C. 相除两列</div>
+                            <div class="quiz-option" onclick="selectOption('r5', 3, false, 'B')">D. 相减两列</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -542,51 +628,56 @@ df = pd.read_csv('retail_orders.csv')</pre>
                     <div class="quiz-card" id="quiz-q1">
                         <div class="quiz-question">1. df.head(10) 会显示多少行数据？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q1', 0, false)">A. 5行</div>
-                            <div class="quiz-option" onclick="selectOption('q1', 1, true)" data-correct="true">B. 10行</div>
-                            <div class="quiz-option" onclick="selectOption('q1', 2, false)">C. 全部行</div>
-                            <div class="quiz-option" onclick="selectOption('q1', 3, false)">D. 第一行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 0, false, 'B')">A. 5行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 1, true, 'B')" data-correct="true">B. 10行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 2, false, 'B')">C. 全部行</div>
+                            <div class="quiz-option" onclick="selectOption('q1', 3, false, 'B')">D. 第一行</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q2">
                         <div class="quiz-question">2. 用均值填充缺失值的正确写法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2', 0, true)" data-correct="true">A. df['col'].fillna(df['col'].mean())</div>
-                            <div class="quiz-option" onclick="selectOption('q2', 1, false)">B. df['col'].fillna(mean())</div>
-                            <div class="quiz-option" onclick="selectOption('q2', 2, false)">C. df.fillna(mean())</div>
-                            <div class="quiz-option" onclick="selectOption('q2', 3, false)">D. df['col'].mean().fillna()</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 0, true, 'A')" data-correct="true">A. df['col'].fillna(df['col'].mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 1, false, 'A')">B. df['col'].fillna(mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 2, false, 'A')">C. df.fillna(mean())</div>
+                            <div class="quiz-option" onclick="selectOption('q2', 3, false, 'A')">D. df['col'].mean().fillna()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q3">
                         <div class="quiz-question">3. df.describe() 不包含以下哪个统计量？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3', 0, false)">A. 均值</div>
-                            <div class="quiz-option" onclick="selectOption('q3', 1, false)">B. 标准差</div>
-                            <div class="quiz-option" onclick="selectOption('q3', 2, true)" data-correct="true">C. 中位数</div>
-                            <div class="quiz-option" onclick="selectOption('q3', 3, false)">D. 最小值</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 0, false, 'C')">A. 均值</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 1, false, 'C')">B. 标准差</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 2, true, 'C')" data-correct="true">C. 中位数</div>
+                            <div class="quiz-option" onclick="selectOption('q3', 3, false, 'C')">D. 最小值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q4">
                         <div class="quiz-question">4. 从日期列提取年份的正确方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4', 0, false)">A. df['date'].year</div>
-                            <div class="quiz-option" onclick="selectOption('q4', 1, true)" data-correct="true">B. df['date'].dt.year</div>
-                            <div class="quiz-option" onclick="selectOption('q4', 2, false)">C. dt.year(df['date'])</div>
-                            <div class="quiz-option" onclick="selectOption('q4', 3, false)">D. df['date'].get_year()</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 0, false, 'B')">A. df['date'].year</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 1, true, 'B')" data-correct="true">B. df['date'].dt.year</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 2, false, 'B')">C. dt.year(df['date'])</div>
+                            <div class="quiz-option" onclick="selectOption('q4', 3, false, 'B')">D. df['date'].get_year()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q5">
                         <div class="quiz-question">5. 下列关于数据清洗的说法，错误的是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q5', 0, false)">A. 缺失值需要处理</div>
-                            <div class="quiz-option" onclick="selectOption('q5', 1, false)">B. 异常值需要注意</div>
-                            <div class="quiz-option" onclick="selectOption('q5', 2, false)">C. 日期格式需要统一</div>
-                            <div class="quiz-option" onclick="selectOption('q5', 3, true)" data-correct="true">D. 数据清洗后就不会有问题了</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 0, false, 'D')">A. 缺失值需要处理</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 1, false, 'D')">B. 异常值需要注意</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 2, false, 'D')">C. 日期格式需要统一</div>
+                            <div class="quiz-option" onclick="selectOption('q5', 3, true, 'D')" data-correct="true">D. 数据清洗后就不会有问题了</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

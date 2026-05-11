@@ -52,149 +52,329 @@
             </div>
 
             <div class="content-section">
-                <h2>💻 实战练习</h2>
+                <h2>📚 知识点讲解</h2>
                 
-                <h3>1. 加载数据并查看</h3>
-                <p>先加载数据，熟悉数据结构。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
-
-# 读取数据
-df = pd.read_csv('market_basket.csv')
-
-# 查看前几行
-print(df.head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                <div class="knowledge-card">
+                    <h3>什么是购物篮分析？</h3>
+                    <div class="knowledge-content">
+                        <p>购物篮分析（Market Basket Analysis）是一种数据分析技术，用于发现顾客购买行为模式，特别是哪些商品经常一起被购买。</p>
+                        <p><strong>购物篮分析的应用场景：</strong></p>
+                        <ul>
+                            <li>商品推荐："购买了A的顾客也购买了B"</li>
+                            <li>货架摆放：将经常一起购买的商品放在邻近位置</li>
+                            <li>促销策略：捆绑销售、折扣组合</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>购物篮分析常使用关联规则挖掘算法，如Apriori算法
                         </div>
                     </div>
                 </div>
 
-                <h3>2. 统计总交易数</h3>
-                <p>了解数据规模，计算总交易数量。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>一、字符串处理基础</h3>
+                    
+                    <div class="sub-section">
+                        <h4>1.1 字符串拆分</h4>
+                        <p>使用 str.split() 将字符串拆分成列表，便于逐个处理商品。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 拆分商品字符串</span>
+df[<span class="string">'items_list'</span>] = df[<span class="string">'items'</span>].str.split(<span class="string">','</span>)
+
+<span class="function">print</span>(df[[<span class="string">'transaction_id'</span>, <span class="string">'items_list'</span>]].head())</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input"># 统计总交易数
-total_transactions = len(df)
 
-print(f'总交易数：{total_transactions}')</textarea>
+                    <div class="sub-section">
+                        <h4>1.2 字符串包含判断</h4>
+                        <p>使用 str.contains() 检查字符串是否包含特定内容。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 查找包含 Bread 的交易</span>
+contains_bread = df[df[<span class="string">'items'</span>].str.contains(<span class="string">'Bread'</span>, na=<span class="keyword">False</span>)
+
+<span class="function">print</span>(<span class="string">f'包含 Bread 的交易数: {len(contains_bread)}'</span>)</pre>
                         </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>1.3 统计字符串长度</h4>
+                        <p>通过拆分后的列表长度计算每笔交易的商品数量。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 计算每笔交易的商品数量</span>
+df[<span class="string">'item_count'</span>] = df[<span class="string">'items'</span>].str.split(<span class="string">','</span>).apply(<span class="keyword">len</span>)
+
+<span class="function">print</span>(df[[<span class="string">'transaction_id'</span>, <span class="string">'item_count'</span>]].head())</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>3. 拆分商品列表</h3>
-                <p>将商品字符串拆分成列表，便于后续分析。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>二、商品频率统计</h3>
+                    
+                    <div class="sub-section">
+                        <h4>2.1 使用 Counter 统计频率</h4>
+                        <p>Python 的 collections.Counter 是统计频率的利器。</p>
+                        <div class="code-block">
+                            <pre><span class="keyword">from</span> <span class="function">collections</span> <span class="keyword">import</span> Counter
+
+<span class="comment"># 统计各商品出现次数</span>
+all_items = []
+<span class="keyword">for</span> items <span class="keyword">in</span> df[<span class="string">'items'</span>].str.split(<span class="string">','</span>):
+    all_items.extend(items)
+
+item_counts = Counter(all_items)
+
+<span class="keyword">for</span> item, count <span class="keyword">in</span> item_counts.most_common():
+    <span class="function">print</span>(<span class="string">f'{item}: {count}次'</span>)</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input"># 拆分商品字符串
-df['items_list'] = df['items'].str.split(',')
 
-print(df[['transaction_id', 'items_list']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                    <div class="sub-section">
+                        <h4>2.2 筛选高频商品</h4>
+                        <p>找出出现次数超过特定阈值的商品。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 找出出现次数超过3次的商品</span>
+frequent_items = {item: count <span class="keyword">for</span> item, count <span class="keyword">in</span> item_counts.items() <span class="keyword">if</span> count > 3}
+
+<span class="function">print</span>(<span class="string">"高频商品:"</span>)
+<span class="function">print</span>(frequent_items)</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>4. 统计各商品出现次数</h3>
-                <p>计算每个商品在所有交易中出现的频率。</p>
+                <div class="knowledge-card">
+                    <h3>三、商品组合分析</h3>
+                    
+                    <div class="sub-section">
+                        <h4>3.1 查找包含特定商品的交易</h4>
+                        <p>使用布尔索引筛选满足条件的交易。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 查找同时包含 Bread 和 Milk 的交易</span>
+both = df[(df[<span class="string">'items'</span>].str.contains(<span class="string">'Bread'</span>)) & 
+        (df[<span class="string">'items'</span>].str.contains(<span class="string">'Milk'</span>))]
+
+<span class="function">print</span>(<span class="string">f'同时包含 Bread 和 Milk 的交易数: {len(both)}'</span>)</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>3.2 分析商品组合频率</h4>
+                        <p>统计商品组合的出现频率，发现关联关系。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 统计商品组合频率</span>
+pair_counts = Counter()
+
+<span class="keyword">for</span> items <span class="keyword">in</span> df[<span class="string">'items'</span>].str.split(<span class="string">','</span>):
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="keyword">len</span>(items)):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(i+1, <span class="keyword">len</span>(items)):
+            pair = <span class="string">tuple</span>(<span class="function">sorted</span>([items[i], items[j]]))
+            pair_counts[pair] += 1
+
+<span class="function">print</span>(<span class="string">"商品组合频率:"</span>)
+<span class="keyword">for</span> pair, count <span class="keyword">in</span> pair_counts.most_common(5):
+    <span class="function">print</span>(<span class="string">f'{pair}: {count}次'</span>)</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>使用 tuple(sorted()) 确保 {'A', 'B'} 和 {'B', 'A'} 被视为同一个组合
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>💻 代码实战</h2>
+                <p>在下方代码编辑器中编写并运行完整的购物篮分析代码：</p>
                 <div class="code-editor-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">03-basket/main.py</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input"># 统计各商品出现次数
+                            <textarea id="code-main" class="code-input"># 购物篮分析实战
+# 请在这里编写完整的购物篮分析代码
+
+# 1. 导入必要的库
+
+
+# 2. 读取数据
+
+
+# 3. 查看数据基本信息
+
+
+# 4. 统计各商品出现次数
+
+
+# 5. 计算每笔交易的商品数量
+
+
+# 6. 查找包含特定商品的交易
+
+
+# 7. 分析商品组合
+
+
+# 8. 输出分析结果</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-main" class="output-box">点击"运行代码"按钮执行</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="reference-main" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+<span class="keyword">from</span> <span class="function">collections</span> <span class="keyword">import</span> Counter
+
+<span class="comment"># 读取数据</span>
+df = pd.read_csv(<span class="string">'market_basket.csv'</span>)
+
+<span class="comment"># 查看数据</span>
+<span class="function">print</span>(<span class="string">"数据集预览:"</span>)
+<span class="function">print</span>(df.head())
+
+<span class="comment"># 统计各商品出现次数</span>
+all_items = []
+<span class="keyword">for</span> items <span class="keyword">in</span> df[<span class="string">'items'</span>].str.split(<span class="string">','</span>):
+    all_items.extend(items)
+
+item_counts = Counter(all_items)
+<span class="function">print</span>(<span class="string">"\n商品频率:"</span>)
+<span class="keyword">for</span> item, count <span class="keyword">in</span> item_counts.most_common():
+    <span class="function">print</span>(<span class="string">f'{item}: {count}次'</span>)
+
+<span class="comment"># 计算每笔交易的商品数量</span>
+df[<span class="string">'item_count'</span>] = df[<span class="string">'items'</span>].str.split(<span class="string">','</span>).apply(<span class="keyword">len</span>)
+<span class="function">print</span>(<span class="string">"\n平均每笔交易商品数:"</span>, df[<span class="string">'item_count'</span>].mean())</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 总代码运行框 -->
+            <div class="content-section">
+                <h2>💻 总代码运行框</h2>
+                <p>在下方代码编辑器中编写并运行完整的购物篮分析代码：</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">03-basket/main.py</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('all')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('all')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('all')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-all" class="code-input"># 购物篮分析完整代码
+# 请在这里编写完整的购物篮分析代码
+
+# 1. 导入必要的库
+import pandas as pd
 from collections import Counter
 
+
+# 2. 读取数据
+df = pd.read_csv('market_basket.csv')
+
+
+# 3. 查看数据基本信息
+print("数据集预览:")
+print(df.head())
+print(f"\n总交易数: {len(df)}")
+
+
+# 4. 拆分商品字符串
+df['items_list'] = df['items'].str.split(',')
+
+
+# 5. 统计各商品出现次数
 all_items = []
 for items in df['items'].str.split(','):
     all_items.extend(items)
 
 item_counts = Counter(all_items)
-
+print("\n商品频率统计:")
 for item, count in item_counts.most_common():
-    print(f'{item}: {count}次')</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+    print(f'{item}: {count}次')
 
-                <h3>5. 计算交易商品数量</h3>
-                <p>统计每笔交易包含多少个商品。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input"># 计算每笔交易的商品数量
+
+# 6. 计算每笔交易的商品数量
 df['item_count'] = df['items'].str.split(',').apply(len)
+print(f"\n平均每笔交易商品数: {df['item_count'].mean():.2f}")
 
-print(df[['transaction_id', 'item_count']].head())
-print('平均每笔交易商品数:', df['item_count'].mean())</textarea>
+
+# 7. 查找包含特定商品的交易
+milk_transactions = df[df['items'].str.contains('Milk', na=False)]
+print(f"\n包含 Milk 的交易数: {len(milk_transactions)}")
+
+
+# 8. 查找同时包含两种商品的交易
+bread_milk = df[(df['items'].str.contains('Bread', na=False)) & 
+                (df['items'].str.contains('Milk', na=False))]
+print(f"同时包含 Bread 和 Milk 的交易数: {len(bread_milk)}")
+
+
+# 9. 分析商品组合频率
+pair_counts = Counter()
+for items in df['items'].str.split(','):
+    for i in range(len(items)):
+        for j in range(i+1, len(items)):
+            pair = tuple(sorted([items[i], items[j]]))
+            pair_counts[pair] += 1
+
+print("\n商品组合频率 Top 5:")
+for pair, count in pair_counts.most_common(5):
+    print(f'{pair}: {count}次')
+
+
+# 10. 找出商品数量最多的交易
+print(f"\n商品数量最多的交易:")
+top_transactions = df.nlargest(3, 'item_count')
+print(top_transactions[['transaction_id', 'items', 'item_count']])</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-all" class="output-box">点击"运行代码"按钮执行</div>
                         </div>
                     </div>
                 </div>
+                <div id="reference-all" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+<span class="keyword">from</span> <span class="function">collections</span> <span class="keyword">import</span> Counter
 
-                <h3>6. 查找包含特定商品的交易</h3>
-                <p>筛选出包含特定商品的交易记录。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo6" class="code-input"># 查找包含 'Bread' 的交易
-contains_bread = df[df['items'].str.contains('Bread', na=False)]
+df = pd.read_csv(<span class="string">'market_basket.csv'</span>)
 
-print(f'包含 Bread 的交易数: {len(contains_bread)}')
-print(contains_bread.head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
+<span class="function">print</span>(<span class="string">"数据集预览:"</span>)
+<span class="function">print</span>(df.head())
+
+all_items = []
+<span class="keyword">for</span> items <span class="keyword">in</span> df[<span class="string">'items'</span>].str.split(<span class="string">','</span>):
+    all_items.extend(items)
+
+item_counts = Counter(all_items)
+<span class="function">print</span>(<span class="string">"\n商品频率统计:"</span>)
+<span class="keyword">for</span> item, count <span class="keyword">in</span> item_counts.most_common():
+    <span class="function">print</span>(<span class="string">f'{item}: {count}次'</span>)
+
+df[<span class="string">'item_count'</span>] = df[<span class="string">'items'</span>].str.split(<span class="string">','</span>).apply(<span class="keyword">len</span>)
+<span class="function">print</span>(<span class="string">f"\n平均每笔交易商品数: {df['item_count'].mean():.2f}"</span>)
+
+pair_counts = Counter()
+<span class="keyword">for</span> items <span class="keyword">in</span> df[<span class="string">'items'</span>].str.split(<span class="string">','</span>):
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="keyword">len</span>(items)):
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(i+1, <span class="keyword">len</span>(items)):
+            pair = <span class="string">tuple</span>(<span class="function">sorted</span>([items[i], items[j]]))
+            pair_counts[pair] += 1
+
+<span class="function">print</span>(<span class="string">"\n商品组合频率 Top 5:"</span>)
+<span class="keyword">for</span> pair, count <span class="keyword">in</span> pair_counts.most_common(5):
+    <span class="function">print</span>(<span class="string">f'{pair}: {count}次'</span>)</pre>
                     </div>
                 </div>
             </div>
@@ -494,51 +674,56 @@ print(f'同时包含 Bread 和 Milk 的交易数: {len(both)}')</pre>
                     <div class="quiz-card" id="quiz-r3-1">
                         <div class="quiz-question">1. 在 Pandas 中，用于拆分字符串的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3-1', 0, false)">A. str.join()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-1', 1, true)" data-correct="true">B. str.split()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-1', 2, false)">C. str.replace()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-1', 3, false)">D. str.strip()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-1', 0, false, 'B')">A. str.join()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-1', 1, true, 'B')" data-correct="true">B. str.split()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-1', 2, false, 'B')">C. str.replace()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-1', 3, false, 'B')">D. str.strip()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r3-2">
                         <div class="quiz-question">2. 用于判断字符串是否包含特定内容的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3-2', 0, true)" data-correct="true">A. str.contains()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-2', 1, false)">B. str.match()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-2', 2, false)">C. str.find()</div>
-                            <div class="quiz-option" onclick="selectOption('r3-2', 3, false)">D. str.search()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-2', 0, true, 'A')" data-correct="true">A. str.contains()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-2', 1, false, 'A')">B. str.match()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-2', 2, false, 'A')">C. str.find()</div>
+                            <div class="quiz-option" onclick="selectOption('r3-2', 3, false, 'A')">D. str.search()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r3-3">
                         <div class="quiz-question">3. Counter 来自哪个模块？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3-3', 0, false)">A. pandas</div>
-                            <div class="quiz-option" onclick="selectOption('r3-3', 1, true)" data-correct="true">B. collections</div>
-                            <div class="quiz-option" onclick="selectOption('r3-3', 2, false)">C. numpy</div>
-                            <div class="quiz-option" onclick="selectOption('r3-3', 3, false)">D. math</div>
+                            <div class="quiz-option" onclick="selectOption('r3-3', 0, false, 'B')">A. pandas</div>
+                            <div class="quiz-option" onclick="selectOption('r3-3', 1, true, 'B')" data-correct="true">B. collections</div>
+                            <div class="quiz-option" onclick="selectOption('r3-3', 2, false, 'B')">C. numpy</div>
+                            <div class="quiz-option" onclick="selectOption('r3-3', 3, false, 'B')">D. math</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r3-4">
                         <div class="quiz-question">4. apply() 方法用于？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3-4', 0, false)">A. 应用到整个DataFrame</div>
-                            <div class="quiz-option" onclick="selectOption('r3-4', 1, true)" data-correct="true">B. 对每一行/列应用函数</div>
-                            <div class="quiz-option" onclick="selectOption('r3-4', 2, false)">C. 只应用到数值列</div>
-                            <div class="quiz-option" onclick="selectOption('r3-4', 3, false)">D. 删除数据</div>
+                            <div class="quiz-option" onclick="selectOption('r3-4', 0, false, 'B')">A. 应用到整个DataFrame</div>
+                            <div class="quiz-option" onclick="selectOption('r3-4', 1, true, 'B')" data-correct="true">B. 对每一行/列应用函数</div>
+                            <div class="quiz-option" onclick="selectOption('r3-4', 2, false, 'B')">C. 只应用到数值列</div>
+                            <div class="quiz-option" onclick="selectOption('r3-4', 3, false, 'B')">D. 删除数据</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r3-5">
                         <div class="quiz-question">5. len(df) 返回的是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r3-5', 0, true)" data-correct="true">A. DataFrame的行数</div>
-                            <div class="quiz-option" onclick="selectOption('r3-5', 1, false)">B. DataFrame的列数</div>
-                            <div class="quiz-option" onclick="selectOption('r3-5', 2, false)">C. 所有元素数量</div>
-                            <div class="quiz-option" onclick="selectOption('r3-5', 3, false)">D. 内存占用</div>
+                            <div class="quiz-option" onclick="selectOption('r3-5', 0, true, 'A')" data-correct="true">A. DataFrame的行数</div>
+                            <div class="quiz-option" onclick="selectOption('r3-5', 1, false, 'A')">B. DataFrame的列数</div>
+                            <div class="quiz-option" onclick="selectOption('r3-5', 2, false, 'A')">C. 所有元素数量</div>
+                            <div class="quiz-option" onclick="selectOption('r3-5', 3, false, 'A')">D. 内存占用</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r3-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -553,51 +738,56 @@ print(f'同时包含 Bread 和 Milk 的交易数: {len(both)}')</pre>
                     <div class="quiz-card" id="quiz-q3-1">
                         <div class="quiz-question">1. df['col'].str.split(',') 的结果是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3-1', 0, false)">A. 字符串</div>
-                            <div class="quiz-option" onclick="selectOption('q3-1', 1, true)" data-correct="true">B. 列表组成的Series</div>
-                            <div class="quiz-option" onclick="selectOption('q3-1', 2, false)">C. 整数</div>
-                            <div class="quiz-option" onclick="selectOption('q3-1', 3, false)">D. DataFrame</div>
+                            <div class="quiz-option" onclick="selectOption('q3-1', 0, false, 'B')">A. 字符串</div>
+                            <div class="quiz-option" onclick="selectOption('q3-1', 1, true, 'B')" data-correct="true">B. 列表组成的Series</div>
+                            <div class="quiz-option" onclick="selectOption('q3-1', 2, false, 'B')">C. 整数</div>
+                            <div class="quiz-option" onclick="selectOption('q3-1', 3, false, 'B')">D. DataFrame</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q3-2">
                         <div class="quiz-question">2. extend() 方法用于？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3-2', 0, false)">A. 添加单个元素到列表</div>
-                            <div class="quiz-option" onclick="selectOption('q3-2', 1, true)" data-correct="true">B. 将另一个列表的所有元素添加到当前列表</div>
-                            <div class="quiz-option" onclick="selectOption('q3-2', 2, false)">C. 合并两个字符串</div>
-                            <div class="quiz-option" onclick="selectOption('q3-2', 3, false)">D. 扩展DataFrame</div>
+                            <div class="quiz-option" onclick="selectOption('q3-2', 0, false, 'B')">A. 添加单个元素到列表</div>
+                            <div class="quiz-option" onclick="selectOption('q3-2', 1, true, 'B')" data-correct="true">B. 将另一个列表的所有元素添加到当前列表</div>
+                            <div class="quiz-option" onclick="selectOption('q3-2', 2, false, 'B')">C. 合并两个字符串</div>
+                            <div class="quiz-option" onclick="selectOption('q3-2', 3, false, 'B')">D. 扩展DataFrame</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q3-3">
                         <div class="quiz-question">3. Counter.most_common() 返回什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3-3', 0, false)">A. 所有元素</div>
-                            <div class="quiz-option" onclick="selectOption('q3-3', 1, true)" data-correct="true">B. 按出现频率降序排列的元素</div>
-                            <div class="quiz-option" onclick="selectOption('q3-3', 2, false)">C. 最少出现的元素</div>
-                            <div class="quiz-option" onclick="selectOption('q3-3', 3, false)">D. 平均值</div>
+                            <div class="quiz-option" onclick="selectOption('q3-3', 0, false, 'B')">A. 所有元素</div>
+                            <div class="quiz-option" onclick="selectOption('q3-3', 1, true, 'B')" data-correct="true">B. 按出现频率降序排列的元素</div>
+                            <div class="quiz-option" onclick="selectOption('q3-3', 2, false, 'B')">C. 最少出现的元素</div>
+                            <div class="quiz-option" onclick="selectOption('q3-3', 3, false, 'B')">D. 平均值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q3-4">
                         <div class="quiz-question">4. 筛选同时满足两个条件使用哪个符号？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3-4', 0, false)">A. ||</div>
-                            <div class="quiz-option" onclick="selectOption('q3-4', 1, true)" data-correct="true">B. &&（或 &）</div>
-                            <div class="quiz-option" onclick="selectOption('q3-4', 2, false)">C. +</div>
-                            <div class="quiz-option" onclick="selectOption('q3-4', 3, false)">D. and</div>
+                            <div class="quiz-option" onclick="selectOption('q3-4', 0, false, 'B')">A. ||</div>
+                            <div class="quiz-option" onclick="selectOption('q3-4', 1, true, 'B')" data-correct="true">B. &&（或 &）</div>
+                            <div class="quiz-option" onclick="selectOption('q3-4', 2, false, 'B')">C. +</div>
+                            <div class="quiz-option" onclick="selectOption('q3-4', 3, false, 'B')">D. and</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q3-5">
                         <div class="quiz-question">5. 要找出商品数量最多的交易，应该先？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q3-5', 0, false)">A. 随机排序</div>
-                            <div class="quiz-option" onclick="selectOption('q3-5', 1, true)" data-correct="true">B. 按商品数量降序排序</div>
-                            <div class="quiz-option" onclick="selectOption('q3-5', 2, false)">C. 删除数据</div>
-                            <div class="quiz-option" onclick="selectOption('q3-5', 3, false)">D. 按交易ID排序</div>
+                            <div class="quiz-option" onclick="selectOption('q3-5', 0, false, 'B')">A. 随机排序</div>
+                            <div class="quiz-option" onclick="selectOption('q3-5', 1, true, 'B')" data-correct="true">B. 按商品数量降序排序</div>
+                            <div class="quiz-option" onclick="selectOption('q3-5', 2, false, 'B')">C. 删除数据</div>
+                            <div class="quiz-option" onclick="selectOption('q3-5', 3, false, 'B')">D. 按交易ID排序</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q3-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

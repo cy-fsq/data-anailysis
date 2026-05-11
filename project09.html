@@ -55,118 +55,283 @@
             <div class="content-section">
                 <h2>💻 实战练习</h2>
                 
-                <h3>1. 加载数据并查看统计描述</h3>
-                <p>使用 describe() 查看数据分布。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
-                        </div>
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">1. 加载数据并查看统计描述</h3>
+                    <div class="knowledge-content">
+                        <p>使用 <code>describe()</code> 方法可以快速查看数据的统计摘要，包括计数、均值、标准差、最小值、25%分位数、中位数、75%分位数和最大值。</p>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
+                    <div class="code-block">
+                        <pre>import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+print(df['price'].describe())</pre>
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 小贴士：</strong><code>describe()</code> 默认只分析数值列，对于包含非数值列的数据，需要指定参数才能看到所有列的统计信息。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">代码编辑器</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-demo1" class="code-input">import pandas as pd
 
 df = pd.read_csv('retail_orders.csv')
 print(df['price'].describe())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <h3>2. 计算IQR</h3>
-                <p>IQR = Q3 - Q1。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
-                        </div>
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">2. 计算IQR（四分位距）</h3>
+                    <div class="knowledge-content">
+                        <p>IQR（Interquartile Range）是统计学中衡量数据离散程度的指标，计算公式为：<strong>IQR = Q3 - Q1</strong>。其中 Q1 是第25百分位数（下四分位数），Q3 是第75百分位数（上四分位数）。</p>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input">Q1 = df['price'].quantile(0.25)
+                    <div class="code-block">
+                        <pre>Q1 = df['price'].quantile(0.25)
+Q3 = df['price'].quantile(0.75)
+IQR = Q3 - Q1
+print(f"Q1: {Q1}, Q3: {Q3}, IQR: {IQR}")</pre>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ 注意事项：</strong>使用 <code>quantile()</code> 时，参数范围是 0 到 1 之间的小数，0.5 表示中位数。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">代码编辑器</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-demo2" class="code-input">Q1 = df['price'].quantile(0.25)
 Q3 = df['price'].quantile(0.75)
 IQR = Q3 - Q1
 print(f"Q1: {Q1}, Q3: {Q3}, IQR: {IQR}")</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <h3>3. 使用IQR方法检测异常值</h3>
-                <p>异常值范围：< Q1-1.5*IQR 或 > Q3+1.5*IQR。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
-                        </div>
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">3. 使用IQR方法检测异常值</h3>
+                    <div class="knowledge-content">
+                        <p>IQR方法是经典的异常值检测方法。根据统计学原理，正常数据通常分布在 [Q1 - 1.5×IQR, Q3 + 1.5×IQR] 范围内，超出这个范围的数据被识别为异常值。</p>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input">lower = Q1 - 1.5 * IQR
+                    <div class="code-block">
+                        <pre>lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+outliers = df[(df['price'] < lower) | (df['price'] > upper)]
+print(f"异常值数量: {len(outliers)}")
+print(outliers[['product', 'price']])</pre>
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 小贴士：</strong>IQR 方法基于数据分布的顺序，不受极端值影响，对偏态分布也能较好地识别异常。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">代码编辑器</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-demo3" class="code-input">lower = Q1 - 1.5 * IQR
 upper = Q3 + 1.5 * IQR
 outliers = df[(df['price'] < lower) | (df['price'] > upper)]
 print(f"异常值数量: {len(outliers)}")
 print(outliers[['product', 'price']])</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <h3>4. 使用3σ原则检测异常值</h3>
-                <p>异常值范围：< mean-3*std 或 > mean+3*std。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
-                        </div>
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">4. 使用3σ原则检测异常值</h3>
+                    <div class="knowledge-content">
+                        <p>3σ原则（也称为拉依达准则）基于正态分布假设。在正态分布中，约99.7%的数据落在均值±3个标准差范围内。超出这个范围的数据被认为是异常值。</p>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input">mean = df['price'].mean()
+                    <div class="code-block">
+                        <pre>mean = df['price'].mean()
+std = df['price'].std()
+lower = mean - 3 * std
+upper = mean + 3 * std
+outliers = df[(df['price'] < lower) | (df['price'] > upper)]
+print(f"异常值数量: {len(outliers)}")
+print(outliers[['product', 'price']])</pre>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ 注意事项：</strong>3σ原则假设数据近似正态分布。如果数据存在严重偏态或尖峰肥尾，检测效果可能不佳，应优先考虑IQR方法。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">代码编辑器</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-demo4" class="code-input">mean = df['price'].mean()
 std = df['price'].std()
 lower = mean - 3 * std
 upper = mean + 3 * std
 outliers = df[(df['price'] < lower) | (df['price'] > upper)]
 print(f"异常值数量: {len(outliers)}")
 print(outliers[['product', 'price']])</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <h3>5. 处理异常值</h3>
-                <p>删除或用中位数替换异常值。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
-                        </div>
+                <div class="knowledge-card">
+                    <h3 class="knowledge-title">5. 处理异常值</h3>
+                    <div class="knowledge-content">
+                        <p>检测到异常值后，需要根据业务场景选择合适的处理方式。常见的处理方法包括：<strong>删除异常值</strong>或<strong>用统计量替换</strong>。通常推荐使用中位数替换，因为中位数不受极端值影响。</p>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input">median = df['price'].median()
+                    <div class="code-block">
+                        <pre>median = df['price'].median()
+df['price_clean'] = df['price'].copy()
+df.loc[(df['price'] < lower) | (df['price'] > upper), 'price_clean'] = median
+print(f"处理后的数据:")
+print(df[['product', 'price', 'price_clean']])</pre>
+                    </div>
+                    <div class="tip-box">
+                        <strong>💡 小贴士：</strong>使用 <code>df.loc[条件, '列'] = 值</code> 可以根据条件对特定列进行批量赋值，这是数据清洗中最常用的技巧之一。
+                    </div>
+                    <div class="code-editor-section">
+                        <div class="editor-header">
+                            <span class="editor-title">代码编辑器</span>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                            </div>
+                        </div>
+                        <div class="editor-body">
+                            <div class="editor-container">
+                                <textarea id="code-demo5" class="code-input">median = df['price'].median()
 df['price_clean'] = df['price'].copy()
 df.loc[(df['price'] < lower) | (df['price'] > upper), 'price_clean'] = median
 print(f"处理后的数据:")
 print(df[['product', 'price', 'price_clean']])</textarea>
+                            </div>
+                            <div class="output-container">
+                                <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-editor-section unified-runner">
+                    <div class="editor-header">
+                        <span class="editor-title">📋 总代码运行框</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('unified')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('unified')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('unified')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-unified" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+# 1. 查看统计描述
+print("=== 统计描述 ===")
+print(df['price'].describe())
+
+# 2. 计算 IQR
+Q1 = df['price'].quantile(0.25)
+Q3 = df['price'].quantile(0.75)
+IQR = Q3 - Q1
+print(f"\nQ1: {Q1}, Q3: {Q3}, IQR: {IQR}")
+
+# 3. 使用 IQR 方法检测异常值
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+outliers_iqr = df[(df['price'] < lower) | (df['price'] > upper)]
+print(f"\n=== IQR方法异常值 (共{len(outliers_iqr)}个) ===")
+print(outliers_iqr[['product', 'price']])
+
+# 4. 使用 3σ 原则检测异常值
+mean = df['price'].mean()
+std = df['price'].std()
+lower_3sigma = mean - 3 * std
+upper_3sigma = mean + 3 * std
+outliers_3sigma = df[(df['price'] < lower_3sigma) | (df['price'] > upper_3sigma)]
+print(f"\n=== 3σ原则异常值 (共{len(outliers_3sigma)}个) ===")
+print(outliers_3sigma[['product', 'price']])
+
+# 5. 用中位数替换异常值
+median = df['price'].median()
+df['price_clean'] = df['price'].copy()
+df.loc[(df['price'] < lower_3sigma) | (df['price'] > upper_3sigma), 'price_clean'] = median
+print(f"\n=== 处理后数据对比 ===")
+print(df[['product', 'price', 'price_clean']])</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-unified" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
+                    </div>
+                </div>
+                <div id="reference-unified" class="reference-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre>import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+# 1. 查看统计描述
+print("=== 统计描述 ===")
+print(df['price'].describe())
+
+# 2. 计算 IQR
+Q1 = df['price'].quantile(0.25)
+Q3 = df['price'].quantile(0.75)
+IQR = Q3 - Q1
+print(f"\nQ1: {Q1}, Q3: {Q3}, IQR: {IQR}")
+
+# 3. 使用 IQR 方法检测异常值
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+outliers_iqr = df[(df['price'] < lower) | (df['price'] > upper)]
+print(f"\n=== IQR方法异常值 (共{len(outliers_iqr)}个) ===")
+print(outliers_iqr[['product', 'price']])
+
+# 4. 使用 3σ 原则检测异常值
+mean = df['price'].mean()
+std = df['price'].std()
+lower_3sigma = mean - 3 * std
+upper_3sigma = mean + 3 * std
+outliers_3sigma = df[(df['price'] < lower_3sigma) | (df['price'] > upper_3sigma)]
+print(f"\n=== 3σ原则异常值 (共{len(outliers_3sigma)}个) ===")
+print(outliers_3sigma[['product', 'price']])
+
+# 5. 用中位数替换异常值
+median = df['price'].median()
+df['price_clean'] = df['price'].copy()
+df.loc[(df['price'] < lower_3sigma) | (df['price'] > upper_3sigma), 'price_clean'] = median
+print(f"\n=== 处理后数据对比 ===")
+print(df[['product', 'price', 'price_clean']])</pre>
                     </div>
                 </div>
             </div>
@@ -476,51 +641,56 @@ print(df['price'])</pre>
                     <div class="quiz-card" id="quiz-r9-1">
                         <div class="quiz-question">1. 计算分位数的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r9-1', 0, false)">A. .percentile()</div>
-                            <div class="quiz-option" onclick="selectOption('r9-1', 1, true)" data-correct="true">B. .quantile()</div>
-                            <div class="quiz-option" onclick="selectOption('r9-1', 2, false)">C. .median()</div>
-                            <div class="quiz-option" onclick="selectOption('r9-1', 3, false)">D. .quartile()</div>
+                            <div class="quiz-option" onclick="selectOption('r9-1', 0, false, 'B')">A. .percentile()</div>
+                            <div class="quiz-option" onclick="selectOption('r9-1', 1, true, 'B')" data-correct="true">B. .quantile()</div>
+                            <div class="quiz-option" onclick="selectOption('r9-1', 2, false, 'B')">C. .median()</div>
+                            <div class="quiz-option" onclick="selectOption('r9-1', 3, false, 'B')">D. .quartile()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r9-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r9-2">
                         <div class="quiz-question">2. IQR 的计算公式是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r9-2', 0, true)" data-correct="true">A. Q3 - Q1</div>
-                            <div class="quiz-option" onclick="selectOption('r9-2', 1, false)">B. Q1 - Q3</div>
-                            <div class="quiz-option" onclick="selectOption('r9-2', 2, false)">C. Q3 + Q1</div>
-                            <div class="quiz-option" onclick="selectOption('r9-2', 3, false)">D. Q3 * Q1</div>
+                            <div class="quiz-option" onclick="selectOption('r9-2', 0, true, 'A')" data-correct="true">A. Q3 - Q1</div>
+                            <div class="quiz-option" onclick="selectOption('r9-2', 1, false, 'A')">B. Q1 - Q3</div>
+                            <div class="quiz-option" onclick="selectOption('r9-2', 2, false, 'A')">C. Q3 + Q1</div>
+                            <div class="quiz-option" onclick="selectOption('r9-2', 3, false, 'A')">D. Q3 * Q1</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r9-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r9-3">
                         <div class="quiz-question">3. 使用IQR方法，异常值的上界是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r9-3', 0, false)">A. Q3 + IQR</div>
-                            <div class="quiz-option" onclick="selectOption('r9-3', 1, true)" data-correct="true">B. Q3 + 1.5 * IQR</div>
-                            <div class="quiz-option" onclick="selectOption('r9-3', 2, false)">C. Q3 + 2 * IQR</div>
-                            <div class="quiz-option" onclick="selectOption('r9-3', 3, false)">D. Q3 + 3 * IQR</div>
+                            <div class="quiz-option" onclick="selectOption('r9-3', 0, false, 'B')">A. Q3 + IQR</div>
+                            <div class="quiz-option" onclick="selectOption('r9-3', 1, true, 'B')" data-correct="true">B. Q3 + 1.5 * IQR</div>
+                            <div class="quiz-option" onclick="selectOption('r9-3', 2, false, 'B')">C. Q3 + 2 * IQR</div>
+                            <div class="quiz-option" onclick="selectOption('r9-3', 3, false, 'B')">D. Q3 + 3 * IQR</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r9-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r9-4">
                         <div class="quiz-question">4. 3σ原则是指？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r9-4', 0, false)">A. 超出均值±1个标准差</div>
-                            <div class="quiz-option" onclick="selectOption('r9-4', 1, true)" data-correct="true">B. 超出均值±3个标准差</div>
-                            <div class="quiz-option" onclick="selectOption('r9-4', 2, false)">C. 超出中位数±3个标准差</div>
-                            <div class="quiz-option" onclick="selectOption('r9-4', 3, false)">D. 超出均值±3个IQR</div>
+                            <div class="quiz-option" onclick="selectOption('r9-4', 0, false, 'B')">A. 超出均值±1个标准差</div>
+                            <div class="quiz-option" onclick="selectOption('r9-4', 1, true, 'B')" data-correct="true">B. 超出均值±3个标准差</div>
+                            <div class="quiz-option" onclick="selectOption('r9-4', 2, false, 'B')">C. 超出中位数±3个标准差</div>
+                            <div class="quiz-option" onclick="selectOption('r9-4', 3, false, 'B')">D. 超出均值±3个IQR</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r9-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r9-5">
                         <div class="quiz-question">5. 以下哪个不是常见的异常值处理方法？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r9-5', 0, false)">A. 删除</div>
-                            <div class="quiz-option" onclick="selectOption('r9-5', 1, false)">B. 用中位数替换</div>
-                            <div class="quiz-option" onclick="selectOption('r9-5', 2, false)">C. 用均值替换</div>
-                            <div class="quiz-option" onclick="selectOption('r9-5', 3, true)" data-correct="true">D. 忽略不管</div>
+                            <div class="quiz-option" onclick="selectOption('r9-5', 0, false, 'D')">A. 删除</div>
+                            <div class="quiz-option" onclick="selectOption('r9-5', 1, false, 'D')">B. 用中位数替换</div>
+                            <div class="quiz-option" onclick="selectOption('r9-5', 2, false, 'D')">C. 用均值替换</div>
+                            <div class="quiz-option" onclick="selectOption('r9-5', 3, true, 'D')" data-correct="true">D. 忽略不管</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r9-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -536,51 +706,56 @@ print(df['price'])</pre>
                     <div class="quiz-card" id="quiz-q9-1">
                         <div class="quiz-question">1. .describe() 不会返回哪个统计量？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q9-1', 0, false)">A. 均值</div>
-                            <div class="quiz-option" onclick="selectOption('q9-1', 1, false)">B. 标准差</div>
-                            <div class="quiz-option" onclick="selectOption('q9-1', 2, true)" data-correct="true">C. 众数</div>
-                            <div class="quiz-option" onclick="selectOption('q9-1', 3, false)">D. 四分位数</div>
+                            <div class="quiz-option" onclick="selectOption('q9-1', 0, false, 'C')">A. 均值</div>
+                            <div class="quiz-option" onclick="selectOption('q9-1', 1, false, 'C')">B. 标准差</div>
+                            <div class="quiz-option" onclick="selectOption('q9-1', 2, true, 'C')" data-correct="true">C. 众数</div>
+                            <div class="quiz-option" onclick="selectOption('q9-1', 3, false, 'C')">D. 四分位数</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q9-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q9-2">
                         <div class="quiz-question">2. df.loc[条件, '列'] = 值 用于？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q9-2', 0, false)">A. 筛选数据</div>
-                            <div class="quiz-option" onclick="selectOption('q9-2', 1, true)" data-correct="true">B. 条件替换值</div>
-                            <div class="quiz-option" onclick="selectOption('q9-2', 2, false)">C. 新增列</div>
-                            <div class="quiz-option" onclick="selectOption('q9-2', 3, false)">D. 删除列</div>
+                            <div class="quiz-option" onclick="selectOption('q9-2', 0, false, 'B')">A. 筛选数据</div>
+                            <div class="quiz-option" onclick="selectOption('q9-2', 1, true, 'B')" data-correct="true">B. 条件替换值</div>
+                            <div class="quiz-option" onclick="selectOption('q9-2', 2, false, 'B')">C. 新增列</div>
+                            <div class="quiz-option" onclick="selectOption('q9-2', 3, false, 'B')">D. 删除列</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q9-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q9-3">
                         <div class="quiz-question">3. 关于异常值，以下说法错误的是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q9-3', 0, false)">A. 可能是测量误差</div>
-                            <div class="quiz-option" onclick="selectOption('q9-3', 1, false)">B. 可能是真实数据</div>
-                            <div class="quiz-option" onclick="selectOption('q9-3', 2, true)" data-correct="true">C. 必须删除</div>
-                            <div class="quiz-option" onclick="selectOption('q9-3', 3, false)">D. 需要谨慎处理</div>
+                            <div class="quiz-option" onclick="selectOption('q9-3', 0, false, 'C')">A. 可能是测量误差</div>
+                            <div class="quiz-option" onclick="selectOption('q9-3', 1, false, 'C')">B. 可能是真实数据</div>
+                            <div class="quiz-option" onclick="selectOption('q9-3', 2, true, 'C')" data-correct="true">C. 必须删除</div>
+                            <div class="quiz-option" onclick="selectOption('q9-3', 3, false, 'C')">D. 需要谨慎处理</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q9-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q9-4">
                         <div class="quiz-question">4. 替换异常值时，通常优先选择？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q9-4', 0, false)">A. 均值</div>
-                            <div class="quiz-option" onclick="selectOption('q9-4', 1, true)" data-correct="true">B. 中位数</div>
-                            <div class="quiz-option" onclick="selectOption('q9-4', 2, false)">C. 众数</div>
-                            <div class="quiz-option" onclick="selectOption('q9-4', 3, false)">D. 最大值</div>
+                            <div class="quiz-option" onclick="selectOption('q9-4', 0, false, 'B')">A. 均值</div>
+                            <div class="quiz-option" onclick="selectOption('q9-4', 1, true, 'B')" data-correct="true">B. 中位数</div>
+                            <div class="quiz-option" onclick="selectOption('q9-4', 2, false, 'B')">C. 众数</div>
+                            <div class="quiz-option" onclick="selectOption('q9-4', 3, false, 'B')">D. 最大值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q9-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q9-5">
                         <div class="quiz-question">5. 哪个原则更适合偏态分布的数据？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q9-5', 0, true)" data-correct="true">A. IQR方法</div>
-                            <div class="quiz-option" onclick="selectOption('q9-5', 1, false)">B. 3σ原则</div>
-                            <div class="quiz-option" onclick="selectOption('q9-5', 2, false)">C. 两者都一样</div>
-                            <div class="quiz-option" onclick="selectOption('q9-5', 3, false)">D. 两者都不适合</div>
+                            <div class="quiz-option" onclick="selectOption('q9-5', 0, true, 'A')" data-correct="true">A. IQR方法</div>
+                            <div class="quiz-option" onclick="selectOption('q9-5', 1, false, 'A')">B. 3σ原则</div>
+                            <div class="quiz-option" onclick="selectOption('q9-5', 2, false, 'A')">C. 两者都一样</div>
+                            <div class="quiz-option" onclick="selectOption('q9-5', 3, false, 'A')">D. 两者都不适合</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q9-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

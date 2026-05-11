@@ -54,108 +54,209 @@
 
             <div class="content-section">
                 <h2>💻 实战练习</h2>
-                
-                <h3>1. 加载数据</h3>
-                <p>首先读取用户行为数据集。</p>
-                <div class="code-editor-section">
+
+                <div class="knowledge-card">
+                    <div class="knowledge-header">
+                        <h3>知识点1：加载数据</h3>
+                    </div>
+                    <div class="knowledge-content">
+                        <p>首先读取用户行为数据集，这是特征工程的第一步。</p>
+                        <div class="code-block">
+                            <pre>import pandas as pd
+
+df = pd.read_csv('user_logs.csv')
+print(df.head())</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>pd.read_csv() 是 Pandas 最常用的数据读取函数，支持多种参数配置。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="knowledge-header">
+                        <h3>知识点2：构造衍生特征</h3>
+                    </div>
+                    <div class="knowledge-content">
+                        <p>通过现有列的运算创建新特征，这是特征工程中最常用的技巧。</p>
+                        <div class="code-block">
+                            <pre>df['avg_spent_per_login'] = df['total_spent'] / df['logins']
+df['conversion_rate'] = df['purchases'] / df['logins']
+print(df[['user_id', 'avg_spent_per_login', 'conversion_rate']].head())</pre>
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ 注意事项：</strong>构造衍生特征时要注意除零问题，可以使用 .replace(0, 1) 或条件判断来处理。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="knowledge-header">
+                        <h3>知识点3：类别编码</h3>
+                    </div>
+                    <div class="knowledge-content">
+                        <p>将类别变量转换为数值，适合机器学习算法处理。</p>
+                        <div class="code-block">
+                            <pre>df['gender_encoded'] = df['gender'].map({'F': 0, 'M': 1})
+print(df[['gender', 'gender_encoded']].head())</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>map() 方法非常适合单列的映射转换，也可使用 LabelEncoder 或 pd.get_dummies() 进行更复杂的编码。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="knowledge-header">
+                        <h3>知识点4：连续变量分箱</h3>
+                    </div>
+                    <div class="knowledge-content">
+                        <p>将连续变量划分为不同的区间，便于模型捕捉非线性关系。</p>
+                        <div class="code-block">
+                            <pre>bins = [0, 25, 35, 50, 100]
+labels = ['青年', '中青年', '中年', '中老年']
+df['age_group'] = pd.cut(df['age'], bins=bins, labels=labels)
+print(df[['age', 'age_group']].head())</pre>
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ 注意事项：</strong>分箱边界的选择会影响模型效果，需要结合业务理解和数据分布来决定。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="knowledge-card">
+                    <div class="knowledge-header">
+                        <h3>知识点5：特征标准化</h3>
+                    </div>
+                    <div class="knowledge-content">
+                        <p>将数值特征转换为均值为0、标准差为1的分布，适用于需要距离计算的算法。</p>
+                        <div class="code-block">
+                            <pre>df['logins_std'] = (df['logins'] - df['logins'].mean()) / df['logins'].std()
+print(df[['logins', 'logins_std']].head())</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>对于有异常值的数据，可以使用 RobustScaler：(x - 中位数) / IQR 进行更稳健的标准化。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">综合代码运行</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('demo-all')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('demo-all')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="toggleAnswer('demo-all')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
+                            <textarea id="code-demo-all" class="code-input">import pandas as pd
 
 df = pd.read_csv('user_logs.csv')
+print("数据集加载成功！")
+print(df.head())
+
+df['avg_spent_per_login'] = df['total_spent'] / df['logins']
+df['conversion_rate'] = df['purchases'] / df['logins']
+
+df['gender_encoded'] = df['gender'].map({'F': 0, 'M': 1})
+
+bins = [0, 25, 35, 50, 100]
+labels = ['青年', '中青年', '中年', '中老年']
+df['age_group'] = pd.cut(df['age'], bins=bins, labels=labels)
+
+df['logins_std'] = (df['logins'] - df['logins'].mean()) / df['logins'].std()
+
 print(df.head())</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-demo-all" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
-                </div>
+                    <div id="answer-demo-all" class="answer-section" style="display: none;">
+                        <h4>参考答案</h4>
+                        <div class="code-block">
+                            <pre>import pandas as pd
 
-                <h3>2. 构造衍生特征</h3>
-                <p>计算平均每次登录消费金额。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input">df['avg_spent_per_login'] = df['total_spent'] / df['logins']
+df = pd.read_csv('user_logs.csv')
+print("数据集加载成功！")
+print(df.head())
+
+df['avg_spent_per_login'] = df['total_spent'] / df['logins']
 df['conversion_rate'] = df['purchases'] / df['logins']
-print(df[['user_id', 'avg_spent_per_login', 'conversion_rate']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
 
-                <h3>3. 类别编码</h3>
-                <p>将性别转换为数值编码。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input">df['gender_encoded'] = df['gender'].map({'F': 0, 'M': 1})
-print(df[['gender', 'gender_encoded']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+df['gender_encoded'] = df['gender'].map({'F': 0, 'M': 1})
 
-                <h3>4. 连续变量分箱</h3>
-                <p>将年龄分组为不同区间。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input">bins = [0, 25, 35, 50, 100]
+bins = [0, 25, 35, 50, 100]
 labels = ['青年', '中青年', '中年', '中老年']
 df['age_group'] = pd.cut(df['age'], bins=bins, labels=labels)
-print(df[['age', 'age_group']].head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+
+df['logins_std'] = (df['logins'] - df['logins'].mean()) / df['logins'].std()
+
+print(df.head())</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>5. 特征标准化</h3>
-                <p>对数值特征进行标准化处理。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                <div class="code-runner-section" style="margin-top: 40px; border: 2px solid var(--primary-color);">
+                    <div class="editor-header" style="background: linear-gradient(135deg, var(--primary-color), #2d5a8a);">
+                        <span class="editor-title">🚀 总代码运行框 - 特征工程完整示例</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('p8-total')">▶ 运行全部代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('p8-total')">重置</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input">df['logins_std'] = (df['logins'] - df['logins'].mean()) / df['logins'].std()
-print(df[['logins', 'logins_std']].head())</textarea>
+                            <textarea id="code-p8-total" class="code-input">import pandas as pd
+import numpy as np
+
+df = pd.read_csv('user_logs.csv')
+print("=" * 50)
+print("特征工程 - 完整示例")
+print("=" * 50)
+
+print("\n【1】原始数据预览:")
+print(df.head())
+
+print("\n【2】构造衍生特征:")
+df['avg_spent_per_login'] = df['total_spent'] / df['logins']
+df['conversion_rate'] = df['purchases'] / df['logins']
+df['avg_spent_per_purchase'] = df['total_spent'] / df['purchases']
+print(df[['user_id', 'avg_spent_per_login', 'conversion_rate', 'avg_spent_per_purchase']].head())
+
+print("\n【3】类别编码:")
+df['gender_encoded'] = df['gender'].map({'F': 0, 'M': 1})
+print(df[['gender', 'gender_encoded']].head())
+
+print("\n【4】连续变量分箱:")
+bins = [0, 30, 45, 60, 100]
+labels = ['青年', '中青年', '中年', '中老年']
+df['age_group'] = pd.cut(df['age'], bins=bins, labels=labels)
+print(df[['age', 'age_group']].head())
+
+print("\n【5】特征标准化:")
+df['logins_std'] = (df['logins'] - df['logins'].mean()) / df['logins'].std()
+print(df[['logins', 'logins_std']].head())
+
+print("\n【6】创建二值特征:")
+df['is_high_spender'] = (df['total_spent'] > 1000).astype(int)
+print(df[['total_spent', 'is_high_spender']].head())
+
+print("\n【7】对数变换:")
+df['logins_log'] = np.log(df['logins'])
+print(df[['logins', 'logins_log']].head())
+
+print("\n" + "=" * 50)
+print("特征工程完成！新特征列表:")
+print("=" * 50)
+print(df.columns.tolist())
+print("\n最终数据预览:")
+print(df.head())</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-p8-total" class="output-box">点击"运行全部代码"查看完整输出...</div>
                         </div>
                     </div>
                 </div>
@@ -446,51 +547,56 @@ df['logins_log'] = np.log(df['logins'])</pre>
                     <div class="quiz-card" id="quiz-r8-1">
                         <div class="quiz-question">1. 在Pandas中，将连续变量分箱的函数是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r8-1', 0, false)">A. pd.bin()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-1', 1, true)" data-correct="true">B. pd.cut()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-1', 2, false)">C. pd.group()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-1', 3, false)">D. pd.split()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-1', 0, false, 'B')">A. pd.bin()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-1', 1, true, 'B')" data-correct="true">B. pd.cut()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-1', 2, false, 'B')">C. pd.group()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-1', 3, false, 'B')">D. pd.split()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r8-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r8-2">
                         <div class="quiz-question">2. 用于字典映射值的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r8-2', 0, true)" data-correct="true">A. .map()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-2', 1, false)">B. .apply()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-2', 2, false)">C. .transform()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-2', 3, false)">D. .replace()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-2', 0, true, 'A')" data-correct="true">A. .map()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-2', 1, false, 'A')">B. .apply()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-2', 2, false, 'A')">C. .transform()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-2', 3, false, 'A')">D. .replace()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r8-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r8-3">
                         <div class="quiz-question">3. 特征标准化通常是指？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r8-3', 0, true)" data-correct="true">A. (值 - 均值) / 标准差</div>
-                            <div class="quiz-option" onclick="selectOption('r8-3', 1, false)">B. 值 / 最大值</div>
-                            <div class="quiz-option" onclick="selectOption('r8-3', 2, false)">C. 值 - 最小值</div>
-                            <div class="quiz-option" onclick="selectOption('r8-3', 3, false)">D. 值 * 2</div>
+                            <div class="quiz-option" onclick="selectOption('r8-3', 0, true, 'A')" data-correct="true">A. (值 - 均值) / 标准差</div>
+                            <div class="quiz-option" onclick="selectOption('r8-3', 1, false, 'A')">B. 值 / 最大值</div>
+                            <div class="quiz-option" onclick="selectOption('r8-3', 2, false, 'A')">C. 值 - 最小值</div>
+                            <div class="quiz-option" onclick="selectOption('r8-3', 3, false, 'A')">D. 值 * 2</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r8-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r8-4">
                         <div class="quiz-question">4. 将布尔值转换为整数的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r8-4', 0, false)">A. .to_int()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-4', 1, true)" data-correct="true">B. .astype(int)</div>
-                            <div class="quiz-option" onclick="selectOption('r8-4', 2, false)">C. .convert()</div>
-                            <div class="quiz-option" onclick="selectOption('r8-4', 3, false)">D. .int()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-4', 0, false, 'B')">A. .to_int()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-4', 1, true, 'B')" data-correct="true">B. .astype(int)</div>
+                            <div class="quiz-option" onclick="selectOption('r8-4', 2, false, 'B')">C. .convert()</div>
+                            <div class="quiz-option" onclick="selectOption('r8-4', 3, false, 'B')">D. .int()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r8-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r8-5">
                         <div class="quiz-question">5. 以下哪个不是特征工程的常见操作？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r8-5', 0, false)">A. 构造衍生特征</div>
-                            <div class="quiz-option" onclick="selectOption('r8-5', 1, false)">B. 类别编码</div>
-                            <div class="quiz-option" onclick="selectOption('r8-5', 2, false)">C. 特征分箱</div>
-                            <div class="quiz-option" onclick="selectOption('r8-5', 3, true)" data-correct="true">D. 删除所有数据</div>
+                            <div class="quiz-option" onclick="selectOption('r8-5', 0, false, 'D')">A. 构造衍生特征</div>
+                            <div class="quiz-option" onclick="selectOption('r8-5', 1, false, 'D')">B. 类别编码</div>
+                            <div class="quiz-option" onclick="selectOption('r8-5', 2, false, 'D')">C. 特征分箱</div>
+                            <div class="quiz-option" onclick="selectOption('r8-5', 3, true, 'D')" data-correct="true">D. 删除所有数据</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r8-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -506,51 +612,56 @@ df['logins_log'] = np.log(df['logins'])</pre>
                     <div class="quiz-card" id="quiz-q8-1">
                         <div class="quiz-question">1. df['A'] / df['B'] 用于做什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q8-1', 0, false)">A. 构造衍生特征</div>
-                            <div class="quiz-option" onclick="selectOption('q8-1', 1, true)" data-correct="true">B. 计算两列相除，构造新特征</div>
-                            <div class="quiz-option" onclick="selectOption('q8-1', 2, false)">C. 类别编码</div>
-                            <div class="quiz-option" onclick="selectOption('q8-1', 3, false)">D. 特征分箱</div>
+                            <div class="quiz-option" onclick="selectOption('q8-1', 0, false, 'B')">A. 构造衍生特征</div>
+                            <div class="quiz-option" onclick="selectOption('q8-1', 1, true, 'B')" data-correct="true">B. 计算两列相除，构造新特征</div>
+                            <div class="quiz-option" onclick="selectOption('q8-1', 2, false, 'B')">C. 类别编码</div>
+                            <div class="quiz-option" onclick="selectOption('q8-1', 3, false, 'B')">D. 特征分箱</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q8-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q8-2">
                         <div class="quiz-question">2. pd.cut 的 labels 参数用于？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q8-2', 0, false)">A. 设置分箱边界</div>
-                            <div class="quiz-option" onclick="selectOption('q8-2', 1, true)" data-correct="true">B. 设置每个箱的标签</div>
-                            <div class="quiz-option" onclick="selectOption('q8-2', 2, false)">C. 设置数据类型</div>
-                            <div class="quiz-option" onclick="selectOption('q8-2', 3, false)">D. 设置索引</div>
+                            <div class="quiz-option" onclick="selectOption('q8-2', 0, false, 'B')">A. 设置分箱边界</div>
+                            <div class="quiz-option" onclick="selectOption('q8-2', 1, true, 'B')" data-correct="true">B. 设置每个箱的标签</div>
+                            <div class="quiz-option" onclick="selectOption('q8-2', 2, false, 'B')">C. 设置数据类型</div>
+                            <div class="quiz-option" onclick="selectOption('q8-2', 3, false, 'B')">D. 设置索引</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q8-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q8-3">
                         <div class="quiz-question">3. .map({'A': 1, 'B': 2} 会做什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q8-3', 0, true)" data-correct="true">A. 将值A替换为1，B替换为2</div>
-                            <div class="quiz-option" onclick="selectOption('q8-3', 1, false)">B. 将值1替换为A，2替换为B</div>
-                            <div class="quiz-option" onclick="selectOption('q8-3', 2, false)">C. 删除值A和B</div>
-                            <div class="quiz-option" onclick="selectOption('q8-3', 3, false)">D. 对A和B求和</div>
+                            <div class="quiz-option" onclick="selectOption('q8-3', 0, true, 'A')" data-correct="true">A. 将值A替换为1，B替换为2</div>
+                            <div class="quiz-option" onclick="selectOption('q8-3', 1, false, 'A')">B. 将值1替换为A，2替换为B</div>
+                            <div class="quiz-option" onclick="selectOption('q8-3', 2, false, 'A')">C. 删除值A和B</div>
+                            <div class="quiz-option" onclick="selectOption('q8-3', 3, false, 'A')">D. 对A和B求和</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q8-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q8-4">
                         <div class="quiz-question">4. 关于特征工程，以下说法正确的是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q8-4', 0, false)">A. 不需要考虑业务逻辑</div>
-                            <div class="quiz-option" onclick="selectOption('q8-4', 1, true)" data-correct="true">B. 可以提高模型效果</div>
-                            <div class="quiz-option" onclick="selectOption('q8-4', 2, false)">C. 只对数值型特征有效</div>
-                            <div class="quiz-option" onclick="selectOption('q8-4', 3, false)">D. 特征越多越好</div>
+                            <div class="quiz-option" onclick="selectOption('q8-4', 0, false, 'B')">A. 不需要考虑业务逻辑</div>
+                            <div class="quiz-option" onclick="selectOption('q8-4', 1, true, 'B')" data-correct="true">B. 可以提高模型效果</div>
+                            <div class="quiz-option" onclick="selectOption('q8-4', 2, false, 'B')">C. 只对数值型特征有效</div>
+                            <div class="quiz-option" onclick="selectOption('q8-4', 3, false, 'B')">D. 特征越多越好</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q8-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q8-5">
                         <div class="quiz-question">5. 对数变换通常用于？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q8-5', 0, false)">A. 增大数据范围</div>
-                            <div class="quiz-option" onclick="selectOption('q8-5', 1, true)" data-correct="true">B. 处理偏态分布</div>
-                            <div class="quiz-option" onclick="selectOption('q8-5', 2, false)">C. 编码类别变量</div>
-                            <div class="quiz-option" onclick="selectOption('q8-5', 3, false)">D. 删除异常值</div>
+                            <div class="quiz-option" onclick="selectOption('q8-5', 0, false, 'B')">A. 增大数据范围</div>
+                            <div class="quiz-option" onclick="selectOption('q8-5', 1, true, 'B')" data-correct="true">B. 处理偏态分布</div>
+                            <div class="quiz-option" onclick="selectOption('q8-5', 2, false, 'B')">C. 编码类别变量</div>
+                            <div class="quiz-option" onclick="selectOption('q8-5', 3, false, 'B')">D. 删除异常值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q8-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

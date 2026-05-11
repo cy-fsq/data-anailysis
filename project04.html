@@ -52,166 +52,375 @@
             </div>
 
             <div class="content-section">
-                <h2>💻 实战练习</h2>
+                <h2>📚 知识点讲解</h2>
                 
-                <h3>1. 加载数据并查看</h3>
-                <p>先加载数据，了解数据结构和字段。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
-
-# 读取数据
-df = pd.read_csv('user_logs.csv')
-
-# 查看前几行
-print(df.head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                <div class="knowledge-card">
+                    <h3>什么是客户聚类分析？</h3>
+                    <div class="knowledge-content">
+                        <p>客户聚类分析是根据客户的行为特征和属性，将客户划分为不同群体的过程。通过聚类分析，我们可以：</p>
+                        <ul>
+                            <li>识别高价值客户群体</li>
+                            <li>理解不同客户群体的特征</li>
+                            <li>制定个性化营销策略</li>
+                            <li>优化客户服务</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>常见的客户细分维度包括：消费金额、购买频率、活跃度、人口统计学特征等
                         </div>
                     </div>
                 </div>
 
-                <h3>2. 查看数据基本信息</h3>
-                <p>了解数据的基本统计信息。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>一、描述性统计分析</h3>
+                    
+                    <div class="sub-section">
+                        <h4>1.1 基础统计指标</h4>
+                        <p>使用 describe() 快速了解数据的统计特征。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 查看数据描述统计</span>
+<span class="function">print</span>(df.describe())
+
+<span class="comment"># 单独查看某列</span>
+<span class="function">print</span>(df[<span class="string">'total_spent'</span>].describe())</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input"># 查看数据基本信息
-print('数据形状:', df.shape)
-print('\n数据类型:')
-print(df.dtypes)
-print('\n数据描述:')
-print(df.describe())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+
+                    <div class="sub-section">
+                        <h4>1.2 计算汇总统计</h4>
+                        <p>手动计算关键统计指标。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 计算消费统计</span>
+total_spent = df[<span class="string">'total_spent'</span>].sum()
+avg_spent = df[<span class="string">'total_spent'</span>].mean()
+max_spent = df[<span class="string">'total_spent'</span>].max()
+min_spent = df[<span class="string">'total_spent'</span>].min()
+
+<span class="function">print</span>(<span class="string">f'总消费: {total_spent}'</span>)
+<span class="function">print</span>(<span class="string">f'平均消费: {avg_spent:.2f}'</span>)</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>3. 分析用户消费情况</h3>
-                <p>计算总消费、平均消费等统计指标。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input"># 分析消费情况
-total_spent = df['total_spent'].sum()
-avg_spent = df['total_spent'].mean()
-max_spent = df['total_spent'].max()
-min_spent = df['total_spent'].min()
-
-print(f'总消费: {total_spent}')
-print(f'平均消费: {avg_spent:.2f}')
-print(f'最高消费: {max_spent}')
-print(f'最低消费: {min_spent}')</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3>4. 按性别分组分析</h3>
-                <p>比较不同性别用户的消费行为。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input"># 按性别分组
-gender_group = df.groupby('gender').agg({
-    'total_spent': ['mean', 'sum'],
-    'purchases': ['mean', 'sum'],
-    'logins': 'mean'
+                <div class="knowledge-card">
+                    <h3>二、分组统计分析</h3>
+                    
+                    <div class="sub-section">
+                        <h4>2.1 按类别分组</h4>
+                        <p>按性别、年龄等维度进行分组分析。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按性别分组统计</span>
+gender_group = df.groupby(<span class="string">'gender'</span>).agg({
+    <span class="string">'total_spent'</span>: [<span class="string">'mean'</span>, <span class="string">'sum'</span>],
+    <span class="string">'purchases'</span>: [<span class="string">'mean'</span>, <span class="string">'sum'</span>],
+    <span class="string">'logins'</span>: <span class="string">'mean'</span>
 })
 
-print('按性别分组统计:')
-print(gender_group)</textarea>
+<span class="function">print</span>(<span class="string">'按性别分组统计:'</span>)
+<span class="function">print</span>(gender_group)</pre>
                         </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.2 自定义分组</h4>
+                        <p>根据业务规则创建自定义分组。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 根据消费金额分组</span>
+<span class="keyword">def</span> classify_spender(row):
+    <span class="keyword">if</span> row[<span class="string">'total_spent'</span>] > 3000:
+        <span class="keyword">return</span> <span class="string">'高消费'</span>
+    <span class="keyword">elif</span> row[<span class="string">'total_spent'</span>] > 1000:
+        <span class="keyword">return</span> <span class="string">'中等消费'</span>
+    <span class="keyword">else</span>:
+        <span class="keyword">return</span> <span class="string">'低消费'</span>
+
+df[<span class="string">'spender_type'</span>] = df.apply(classify_spender, axis=1)
+spender_stats = df.groupby(<span class="string">'spender_type'</span>)[<span class="string">'user_id'</span>].count()
+
+<span class="function">print</span>(spender_stats)</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>5. 筛选高价值用户</h3>
-                <p>找出消费金额高于平均值的用户。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>三、相关性分析</h3>
+                    
+                    <div class="sub-section">
+                        <h4>3.1 计算相关系数</h4>
+                        <p>分析变量之间的线性关系。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 计算相关性</span>
+correlation = df[<span class="string">'logins'</span>].corr(df[<span class="string">'purchases'</span>])
+
+<span class="function">print</span>(<span class="string">f'登录次数与购买次数的相关性: {correlation:.3f}'</span>)</pre>
+                        </div>
+                        <div class="warning-box">
+                            <strong>⚠️ 注意：</strong>相关性不等于因果关系！高相关性只是说明两个变量一起变化，但不一定存在因果关系。
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input"># 找出高消费用户
-avg_spent = df['total_spent'].mean()
-high_value = df[df['total_spent'] > avg_spent]
 
-print(f'高价值用户数量: {len(high_value)}')
-print('高价值用户信息:')
-print(high_value[['user_id', 'total_spent', 'purchases']])</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
+                    <div class="sub-section">
+                        <h4>3.2 筛选高价值用户</h4>
+                        <p>根据多个条件筛选目标用户。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 找出高消费且活跃的用户</span>
+avg_spent = df[<span class="string">'total_spent'</span>].mean()
+avg_logins = df[<span class="string">'logins'</span>].mean()
 
-                <h3>6. 分析登录与购买的关系</h3>
-                <p>计算登录次数和购买次数的相关性。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo6" class="code-input"># 计算相关性
-correlation = df['logins'].corr(df['purchases'])
+high_value = df[(df[<span class="string">'total_spent'</span>] > avg_spent) & 
+              (df[<span class="string">'logins'</span>] > avg_logins)]
 
-print(f'登录次数与购买次数的相关性: {correlation:.3f}')
-
-# 查看高登录高购买用户
-active_buyers = df[(df['logins'] > df['logins'].mean()) & 
-                   (df['purchases'] > df['purchases'].mean())]
-
-print(f'活跃购买用户数量: {len(active_buyers)}')</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
+<span class="function">print</span>(<span class="string">f'高价值用户数量: {len(high_value)}'</span>)
+<span class="function">print</span>(high_value[[<span class="string">'user_id'</span>, <span class="string">'total_spent'</span>, <span class="string">'logins'</span>]])</pre>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <div class="content-section">
+                <h2>💻 代码实战</h2>
+                <p>在下方代码编辑器中编写并运行完整的客户聚类分析代码：</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">04-cluster/main.py</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-main" class="code-input"># 客户聚类分析实战
+# 请在这里编写完整的客户聚类分析代码
+
+# 1. 导入必要的库
+
+
+# 2. 读取数据
+
+
+# 3. 查看数据基本信息
+
+
+# 4. 计算消费统计指标
+
+
+# 5. 按性别分组分析
+
+
+# 6. 计算相关性
+
+
+# 7. 筛选高价值用户
+
+
+# 8. 输出分析结果</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-main" class="output-box">点击"运行代码"按钮执行</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="reference-main" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+
+<span class="comment"># 读取数据</span>
+df = pd.read_csv(<span class="string">'user_logs.csv'</span>)
+
+<span class="comment"># 查看数据基本信息</span>
+<span class="function">print</span>(<span class="string">"数据形状:"</span>, df.shape)
+<span class="function">print</span>(df.describe())
+
+<span class="comment"># 计算消费统计</span>
+total_spent = df[<span class="string">'total_spent'</span>].sum()
+avg_spent = df[<span class="string">'total_spent'</span>].mean()
+<span class="function">print</span>(<span class="string">f"\n总消费: {total_spent}"</span>)
+<span class="function">print</span>(<span class="string">f"平均消费: {avg_spent:.2f}"</span>)
+
+<span class="comment"># 按性别分组</span>
+gender_group = df.groupby(<span class="string">'gender'</span>)[<span class="string">'total_spent'</span>].mean()
+<span class="function">print</span>(<span class="string">"\n按性别平均消费:"</span>)
+<span class="function">print</span>(gender_group)
+
+<span class="comment"># 计算相关性</span>
+corr = df[<span class="string">'logins'</span>].corr(df[<span class="string">'purchases'</span>])
+<span class="function">print</span>(<span class="string">f"\n登录与购买相关性: {corr:.3f}"</span>)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🚀 统一代码运行框</h2>
+                <p>在下方编写并运行完整的客户聚类分析代码：</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">04-cluster-analysis/main.py</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('total')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('total')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('total')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-total" class="code-input"># 客户聚类分析 - 完整代码
+# 数据集: user_logs.csv
+
+# 1. 导入必要的库
+import pandas as pd
+
+# 2. 读取数据
+df = pd.read_csv('user_logs.csv')
+
+# 3. 查看数据基本信息
+print("=" * 50)
+print("数据基本信息")
+print("=" * 50)
+print(f"数据形状: {df.shape}")
+print(f"\n列名: {list(df.columns)}")
+print(f"\n数据类型:\n{df.dtypes}")
+print(f"\n前5行数据:\n{df.head()}")
+
+# 4. 描述性统计
+print("\n" + "=" * 50)
+print("描述性统计")
+print("=" * 50)
+print(df.describe())
+
+# 5. 消费统计
+print("\n" + "=" * 50)
+print("消费统计")
+print("=" * 50)
+total_spent = df['total_spent'].sum()
+avg_spent = df['total_spent'].mean()
+max_spent = df['total_spent'].max()
+min_spent = df['total_spent'].min()
+print(f"总消费金额: {total_spent}")
+print(f"平均消费金额: {avg_spent:.2f}")
+print(f"最高消费: {max_spent}")
+print(f"最低消费: {min_spent}")
+
+# 6. 按性别分组分析
+print("\n" + "=" * 50)
+print("按性别分组分析")
+print("=" * 50)
+gender_stats = df.groupby('gender').agg({
+    'total_spent': ['mean', 'sum', 'count'],
+    'purchases': ['mean', 'sum'],
+    'logins': 'mean'
+})
+print(gender_stats)
+
+# 7. 相关性分析
+print("\n" + "=" * 50)
+print("相关性分析")
+print("=" * 50)
+corr_logins_purchases = df['logins'].corr(df['purchases'])
+corr_spent_logins = df['total_spent'].corr(df['logins'])
+corr_spent_purchases = df['total_spent'].corr(df['purchases'])
+print(f"登录次数与购买次数相关性: {corr_logins_purchases:.3f}")
+print(f"消费金额与登录次数相关性: {corr_spent_logins:.3f}")
+print(f"消费金额与购买次数相关性: {corr_spent_purchases:.3f}")
+
+# 8. 高价值用户筛选
+print("\n" + "=" * 50)
+print("高价值用户分析")
+print("=" * 50)
+avg_spent_threshold = df['total_spent'].mean()
+avg_logins_threshold = df['logins'].mean()
+high_value_users = df[(df['total_spent'] > avg_spent_threshold) & 
+                      (df['logins'] > avg_logins_threshold)]
+print(f"高价值用户数量: {len(high_value_users)} / {len(df)}")
+print(f"高价值用户占比: {len(high_value_users)/len(df)*100:.1f}%")
+print(f"\n高价值用户特征:\n{high_value_users.describe()}")
+
+print("\n分析完成！")</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-total" class="output-box">点击"运行代码"按钮执行</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="reference-total" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+
+df = pd.read_csv(<span class="string">'user_logs.csv'</span>)
+
+<span class="comment"># 基本信息</span>
+<span class="function">print</span>(<span class="string">"数据形状:"</span>, df.shape)
+<span class="function">print</span>(df.describe())
+
+<span class="comment"># 消费统计</span>
+<span class="function">print</span>(<span class="string">f"总消费: {df['total_spent'].sum()}"</span>)
+<span class="function">print</span>(<span class="string">f"平均消费: {df['total_spent'].mean():.2f}"</span>)
+
+<span class="comment"># 按性别分组</span>
+<span class="function">print</span>(df.groupby(<span class="string">'gender'</span>)[<span class="string">'total_spent'</span>].mean())
+
+<span class="comment"># 相关性</span>
+<span class="function">print</span>(<span class="string">f"相关性: {df['logins'].corr(df['purchases']):.3f}"</span>)</pre>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <div class="code-editor-section unified-runner">
+            <div class="editor-header">
+                <span class="editor-title">📋 总代码运行框 - 客户聚类分析完整示例</span>
+                <div class="editor-actions">
+                    <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                    <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                    <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
+                </div>
+            </div>
+            <div class="editor-body">
+                <div class="editor-container">
+                    <textarea id="code-main" class="code-input">import pandas as pd
+
+df = pd.read_csv('user_logs.csv')
+print("=== 数据基本信息 ===")
+print(df.head())
+
+print("\n=== 描述性统计 ===")
+print(df.describe())
+
+print("\n=== 消费统计 ===")
+df['total_spent'] = df['purchases'] * 50
+print(df.groupby('gender')['total_spent'].mean())
+
+print("\n=== 高价值用户 ===")
+high_value = df[df['total_spent'] > 1000]
+print(f"高价值用户数: {len(high_value)}")</textarea>
+                </div>
+                <div class="output-container">
+                    <div id="output-main" class="output-box">点击"运行代码"查看输出...</div>
+                </div>
+            </div>
+        </div>
+        <div id="reference-main" class="answer-section" style="display: none;">
+            <h4>参考答案</h4>
+            <div class="code-block">
+                <pre>import pandas as pd
+
+df = pd.read_csv('user_logs.csv')
+
+print("用户统计:")
+print(f"平均登录次数: {df['logins'].mean():.2f}")
+print(f"平均购买次数: {df['purchases'].mean():.2f}")
+print(f"平均消费: {df['total_spent'].mean():.2f}")
+
+print("\n按性别分组:")
+print(df.groupby('gender')[['logins', 'purchases', 'total_spent']].mean())
+
+print("\n年龄分布:")
+print(df['age'].describe())</pre>
+            </div>
+        </div>
+    </div>
 
         <div id="tab-practice" class="tab-content" style="display: none;">
             <div class="content-section">
@@ -503,51 +712,56 @@ print(f'30岁及以上平均消费: {older:.2f}')</pre>
                     <div class="quiz-card" id="quiz-r4-1">
                         <div class="quiz-question">1. 用于查看数据统计信息的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4-1', 0, false)">A. info()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-1', 1, true)" data-correct="true">B. describe()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-1', 2, false)">C. head()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-1', 3, false)">D. shape</div>
+                            <div class="quiz-option" onclick="selectOption('r4-1', 0, false, 'B')">A. info()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-1', 1, true, 'B')" data-correct="true">B. describe()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-1', 2, false, 'B')">C. head()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-1', 3, false, 'B')">D. shape</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r4-2">
                         <div class="quiz-question">2. 计算两个列之间相关性的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4-2', 0, false)">A. cov()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-2', 1, true)" data-correct="true">B. corr()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-2', 2, false)">C. mean()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-2', 3, false)">D. sum()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-2', 0, false, 'B')">A. cov()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-2', 1, true, 'B')" data-correct="true">B. corr()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-2', 2, false, 'B')">C. mean()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-2', 3, false, 'B')">D. sum()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r4-3">
                         <div class="quiz-question">3. df.shape 返回什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4-3', 0, false)">A. 总行数</div>
-                            <div class="quiz-option" onclick="selectOption('r4-3', 1, false)">B. 总列数</div>
-                            <div class="quiz-option" onclick="selectOption('r4-3', 2, true)" data-correct="true">C. (行数, 列数) 元组</div>
-                            <div class="quiz-option" onclick="selectOption('r4-3', 3, false)">D. 内存大小</div>
+                            <div class="quiz-option" onclick="selectOption('r4-3', 0, false, 'C')">A. 总行数</div>
+                            <div class="quiz-option" onclick="selectOption('r4-3', 1, false, 'C')">B. 总列数</div>
+                            <div class="quiz-option" onclick="selectOption('r4-3', 2, true, 'C')" data-correct="true">C. (行数, 列数) 元组</div>
+                            <div class="quiz-option" onclick="selectOption('r4-3', 3, false, 'C')">D. 内存大小</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r4-4">
                         <div class="quiz-question">4. 找出最大值使用什么方法？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4-4', 0, false)">A. min()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-4', 1, true)" data-correct="true">B. max()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-4', 2, false)">C. sum()</div>
-                            <div class="quiz-option" onclick="selectOption('r4-4', 3, false)">D. mean()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-4', 0, false, 'B')">A. min()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-4', 1, true, 'B')" data-correct="true">B. max()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-4', 2, false, 'B')">C. sum()</div>
+                            <div class="quiz-option" onclick="selectOption('r4-4', 3, false, 'B')">D. mean()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r4-5">
                         <div class="quiz-question">5. 筛选符合多个条件时，使用什么符号连接条件？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r4-5', 0, false)">A. and</div>
-                            <div class="quiz-option" onclick="selectOption('r4-5', 1, true)" data-correct="true">B. &</div>
-                            <div class="quiz-option" onclick="selectOption('r4-5', 2, false)">C. or</div>
-                            <div class="quiz-option" onclick="selectOption('r4-5', 3, false)">D. |</div>
+                            <div class="quiz-option" onclick="selectOption('r4-5', 0, false, 'B')">A. and</div>
+                            <div class="quiz-option" onclick="selectOption('r4-5', 1, true, 'B')" data-correct="true">B. &</div>
+                            <div class="quiz-option" onclick="selectOption('r4-5', 2, false, 'B')">C. or</div>
+                            <div class="quiz-option" onclick="selectOption('r4-5', 3, false, 'B')">D. |</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r4-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -562,51 +776,56 @@ print(f'30岁及以上平均消费: {older:.2f}')</pre>
                     <div class="quiz-card" id="quiz-q4-1">
                         <div class="quiz-question">1. df['col'].mean() 的作用是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4-1', 0, false)">A. 计算总和</div>
-                            <div class="quiz-option" onclick="selectOption('q4-1', 1, true)" data-correct="true">B. 计算平均值</div>
-                            <div class="quiz-option" onclick="selectOption('q4-1', 2, false)">C. 计算中位数</div>
-                            <div class="quiz-option" onclick="selectOption('q4-1', 3, false)">D. 计算最大值</div>
+                            <div class="quiz-option" onclick="selectOption('q4-1', 0, false, 'B')">A. 计算总和</div>
+                            <div class="quiz-option" onclick="selectOption('q4-1', 1, true, 'B')" data-correct="true">B. 计算平均值</div>
+                            <div class="quiz-option" onclick="selectOption('q4-1', 2, false, 'B')">C. 计算中位数</div>
+                            <div class="quiz-option" onclick="selectOption('q4-1', 3, false, 'B')">D. 计算最大值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q4-2">
                         <div class="quiz-question">2. 对数据进行降序排序时，ascending参数应设为？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4-2', 0, false)">A. True</div>
-                            <div class="quiz-option" onclick="selectOption('q4-2', 1, true)" data-correct="true">B. False</div>
-                            <div class="quiz-option" onclick="selectOption('q4-2', 2, false)">C. None</div>
-                            <div class="quiz-option" onclick="selectOption('q4-2', 3, false)">D. 不需要设置</div>
+                            <div class="quiz-option" onclick="selectOption('q4-2', 0, false, 'B')">A. True</div>
+                            <div class="quiz-option" onclick="selectOption('q4-2', 1, true, 'B')" data-correct="true">B. False</div>
+                            <div class="quiz-option" onclick="selectOption('q4-2', 2, false, 'B')">C. None</div>
+                            <div class="quiz-option" onclick="selectOption('q4-2', 3, false, 'B')">D. 不需要设置</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q4-3">
                         <div class="quiz-question">3. 在多个列上进行排序，正确的做法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4-3', 0, false)">A. sort_values('col1', 'col2')</div>
-                            <div class="quiz-option" onclick="selectOption('q4-3', 1, true)" data-correct="true">B. sort_values(['col1', 'col2'])</div>
-                            <div class="quiz-option" onclick="selectOption('q4-3', 2, false)">C. sort_values('col1+col2')</div>
-                            <div class="quiz-option" onclick="selectOption('q4-3', 3, false)">D. 分别排序再合并</div>
+                            <div class="quiz-option" onclick="selectOption('q4-3', 0, false, 'B')">A. sort_values('col1', 'col2')</div>
+                            <div class="quiz-option" onclick="selectOption('q4-3', 1, true, 'B')" data-correct="true">B. sort_values(['col1', 'col2'])</div>
+                            <div class="quiz-option" onclick="selectOption('q4-3', 2, false, 'B')">C. sort_values('col1+col2')</div>
+                            <div class="quiz-option" onclick="selectOption('q4-3', 3, false, 'B')">D. 分别排序再合并</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q4-4">
                         <div class="quiz-question">4. df['col'].sum() 返回什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4-4', 0, true)" data-correct="true">A. 该列所有值的总和</div>
-                            <div class="quiz-option" onclick="selectOption('q4-4', 1, false)">B. 该列非零值的个数</div>
-                            <div class="quiz-option" onclick="selectOption('q4-4', 2, false)">C. 该列的平均值</div>
-                            <div class="quiz-option" onclick="selectOption('q4-4', 3, false)">D. 该列的最大值</div>
+                            <div class="quiz-option" onclick="selectOption('q4-4', 0, true, 'A')" data-correct="true">A. 该列所有值的总和</div>
+                            <div class="quiz-option" onclick="selectOption('q4-4', 1, false, 'A')">B. 该列非零值的个数</div>
+                            <div class="quiz-option" onclick="selectOption('q4-4', 2, false, 'A')">C. 该列的平均值</div>
+                            <div class="quiz-option" onclick="selectOption('q4-4', 3, false, 'A')">D. 该列的最大值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q4-5">
                         <div class="quiz-question">5. 相关性系数的取值范围是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q4-5', 0, false)">A. 0 到 1</div>
-                            <div class="quiz-option" onclick="selectOption('q4-5', 1, true)" data-correct="true">B. -1 到 1</div>
-                            <div class="quiz-option" onclick="selectOption('q4-5', 2, false)">C. -100 到 100</div>
-                            <div class="quiz-option" onclick="selectOption('q4-5', 3, false)">D. 0 到 100</div>
+                            <div class="quiz-option" onclick="selectOption('q4-5', 0, false, 'B')">A. 0 到 1</div>
+                            <div class="quiz-option" onclick="selectOption('q4-5', 1, true, 'B')" data-correct="true">B. -1 到 1</div>
+                            <div class="quiz-option" onclick="selectOption('q4-5', 2, false, 'B')">C. -100 到 100</div>
+                            <div class="quiz-option" onclick="selectOption('q4-5', 3, false, 'B')">D. 0 到 100</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q4-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

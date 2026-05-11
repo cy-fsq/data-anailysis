@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>项目06: A/B测试分析 | Pandas数据分析训练营</title>
+    <title>项目06: 数据清洗 | Pandas数据分析训练营</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
@@ -18,8 +18,8 @@
         <a href="index.html" class="back-btn">← 返回首页</a>
         
         <div class="project-header">
-            <h1>项目06: A/B测试分析</h1>
-            <p style="color: var(--text-secondary); margin-top: 8px;">对比对照组与实验组，统计转化差异，验证实验效果</p>
+            <h1>项目06: 数据清洗</h1>
+            <p style="color: var(--text-secondary); margin-top: 8px;">处理缺失值、重复数据、异常值，标准化数据格式</p>
         </div>
 
         <div class="project-nav">
@@ -31,149 +31,434 @@
 
         <!-- 学习内容 -->
         <div id="tab-learn" class="tab-content">
-            <div class="content-section">
+            <div class="knowledge-card">
                 <h2>📊 数据集预览</h2>
-                <p>使用 ab_test 数据集，包含用户ID、实验组别、转化情况、消费金额、点击量等信息。</p>
+                <p>使用 retail_orders 数据集，包含订单ID、客户ID、产品信息、订单日期、销售额、数量等字段。</p>
                 
                 <div class="dataset-preview">
-                    <h4>ab_test.csv（前5行）</h4>
-                    <div id="dataset-ab_test" data-dataset="ab_test"></div>
+                    <h4>retail_orders.csv（前5行）</h4>
+                    <div id="dataset-retail_orders" data-dataset="retail_orders"></div>
                 </div>
             </div>
 
-            <div class="content-section">
+            <div class="knowledge-card">
                 <h2>🎯 学习目标</h2>
                 <ul style="color: var(--text-secondary); margin-left: 24px; line-height: 2;">
-                    <li>读取并了解A/B测试数据结构</li>
-                    <li>按实验组别分组统计关键指标</li>
-                    <li>计算转化率、平均消费等统计量</li>
-                    <li>对比两组表现差异</li>
-                    <li>筛选特定用户群体分析</li>
+                    <li>识别和处理数据中的缺失值</li>
+                    <li>检测并删除重复数据</li>
+                    <li>处理异常值和离群点</li>
+                    <li>统一数据格式和类型转换</li>
+                    <li>字符串数据的清洗和规范化</li>
                 </ul>
             </div>
 
-            <div class="content-section">
-                <h2>💻 实战练习</h2>
+            <div class="knowledge-card">
+                <h2>💡 知识点1: 处理缺失值</h2>
+                <p>缺失值是数据分析中最常见的问题之一。Pandas使用 <code>NaN</code> 表示缺失值。</p>
                 
-                <h3>1. 加载数据</h3>
-                <p>首先读取A/B测试数据集。</p>
-                <div class="code-editor-section">
+                <div class="tip-box">
+                    <strong>💡 小贴士：</strong>使用 <code>df.isnull()</code> 检测缺失值，返回布尔值DataFrame。
+                </div>
+
+                <h4>代码示例</h4>
+                <div class="code-block">
+                    <pre>import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+# 检测每列的缺失值数量
+print(df.isnull().sum())
+
+# 检测是否有缺失值
+print(df.isnull().any())</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ 注意事项：</strong>处理缺失值时需要根据业务场景选择合适的方法，不能盲目删除或填充。
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">运行代码</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('k1')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k1')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k1')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
+                            <textarea id="code-k1" class="code-input">import pandas as pd
 
-df = pd.read_csv('ab_test.csv')
-print(df.head())</textarea>
+df = pd.read_csv('retail_orders.csv')
+
+print("各列缺失值数量:")
+print(df.isnull().sum())
+print("\n是否有缺失值:")
+print(df.isnull().any())</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-k1" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <h3>2. 按组统计基础信息</h3>
-                <p>使用 groupby 按实验组别分组查看。</p>
-                <div class="code-editor-section">
+            <div class="knowledge-card">
+                <h2>💡 知识点2: 删除缺失值</h2>
+                <p>对于缺失值，可以选择删除含有缺失值的行或列。</p>
+
+                <div class="code-block">
+                    <pre># 删除含有缺失值的行
+df_cleaned = df.dropna()
+
+# 删除缺失值比例超过50%的列
+threshold = len(df) * 0.5
+df_cleaned = df.dropna(thresh=threshold, axis=1)</pre>
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">运行代码</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('k2')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k2')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k2')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input">group_stats = df.groupby('group').agg(
-    total_users=('user_id', 'count'),
-    total_conversion=('conversion', 'sum'),
-    avg_spent=('spent', 'mean'),
-    total_clicks=('clicks', 'sum')
-)
+                            <textarea id="code-k2" class="code-input">import pandas as pd
 
-print(group_stats)</textarea>
+df = pd.read_csv('retail_orders.csv')
+
+print(f"原始数据行数: {len(df)}")
+
+# 删除含有缺失值的行
+df_cleaned = df.dropna()
+print(f"删除缺失值后行数: {len(df_cleaned)}")</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-k2" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <h3>3. 计算转化率</h3>
-                <p>转化率 = 转化用户数 / 总用户数。</p>
-                <div class="code-editor-section">
+            <div class="knowledge-card">
+                <h2>💡 知识点3: 填充缺失值</h2>
+                <p>有时候删除缺失值会丢失重要信息，可以用均值、中位数、众数或指定值填充。</p>
+
+                <div class="code-block">
+                    <pre># 用均值填充数值列的缺失值
+df['sales'] = df['sales'].fillna(df['sales'].mean())
+
+# 用中位数填充
+df['quantity'] = df['quantity'].fillna(df['quantity'].median())
+
+# 用众数填充分类变量
+df['category'] = df['category'].fillna(df['category'].mode()[0])
+
+# 用前一个值填充（前向填充）
+df['price'] = df['price'].fillna(method='ffill')</pre>
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">运行代码</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('k3')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k3')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k3')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input">conversion_rate = df.groupby('group')['conversion'].mean()
-print(conversion_rate)</textarea>
+                            <textarea id="code-k3" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+# 查看有缺失值的列
+print("填充前缺失值:")
+print(df.isnull().sum())
+
+# 用均值填充数值列
+for col in df.select_dtypes(include='number').columns:
+    df[col] = df[col].fillna(df[col].mean())
+
+print("\n填充后缺失值:")
+print(df.isnull().sum())</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-k3" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <h3>4. 计算两组消费差异</h3>
-                <p>比较对照组和实验组的平均消费。</p>
-                <div class="code-editor-section">
+            <div class="knowledge-card">
+                <h2>💡 知识点4: 处理重复数据</h2>
+                <p>重复数据会干扰分析结果，需要识别并删除。</p>
+
+                <div class="code-block">
+                    <pre># 检测重复行
+print(df.duplicated().sum())
+
+# 查看重复行的详细信息
+print(df[df.duplicated(keep=False)])
+
+# 删除重复行（保留第一次出现的）
+df_unique = df.drop_duplicates()
+
+# 基于特定列删除重复
+df_unique = df.drop_duplicates(subset=['order_id', 'product_id'])</pre>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 小贴士：</strong>使用 <code>keep=False</code> 可以显示所有重复的行，方便查看具体情况。
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">运行代码</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('k4')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k4')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k4')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input">control_spent = df[df['group'] == 'control']['spent'].mean()
-treatment_spent = df[df['group'] == 'treatment']['spent'].mean()
-diff = treatment_spent - control_spent
+                            <textarea id="code-k4" class="code-input">import pandas as pd
 
-print(f"对照组平均消费: {control_spent:.2f}")
-print(f"实验组平均消费: {treatment_spent:.2f}")
-print(f"差异: {diff:.2f}")</textarea>
+df = pd.read_csv('retail_orders.csv')
+
+print(f"原始数据行数: {len(df)}")
+print(f"重复行数量: {df.duplicated().sum()}")
+
+# 删除重复行
+df_unique = df.drop_duplicates()
+print(f"删除重复后行数: {len(df_unique)}")</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-k4" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <h3>5. 筛选高点击用户</h3>
-                <p>查看点击量大于10的用户表现。</p>
-                <div class="code-editor-section">
+            <div class="knowledge-card">
+                <h2>💡 知识点5: 处理异常值</h2>
+                <p>异常值（离群点）是偏离正常范围的数据点，可能由错误或真实极端值造成。</p>
+
+                <div class="code-block">
+                    <pre># 使用IQR方法检测异常值
+Q1 = df['sales'].quantile(0.25)
+Q3 = df['sales'].quantile(0.75)
+IQR = Q3 - Q1
+
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+# 筛选正常范围内的数据
+df_normal = df[(df['sales'] >= lower_bound) & (df['sales'] <= upper_bound)]
+
+# 或者用Z-score方法
+from scipy import stats
+z_scores = stats.zscore(df['sales'])
+df_normal = df[abs(z_scores) < 3]</pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ 注意事项：</strong>不是所有异常值都需要处理，有些极端值可能反映真实的业务情况，需要根据具体场景判断。
+                </div>
+
+                <div class="code-runner-section">
                     <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
+                        <span class="editor-title">运行代码</span>
                         <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                            <button class="btn btn-primary" onclick="runCode('k5')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k5')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k5')">显示参考答案</button>
                         </div>
                     </div>
                     <div class="editor-body">
                         <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input">high_click = df[df['clicks'] > 10]
-high_click_stats = high_click.groupby('group').agg(
-    count=('user_id', 'count'),
-    conversion_rate=('conversion', 'mean')
-)
+                            <textarea id="code-k5" class="code-input">import pandas as pd
 
-print(high_click_stats)</textarea>
+df = pd.read_csv('retail_orders.csv')
+
+# 使用IQR方法处理销售金额的异常值
+Q1 = df['sales'].quantile(0.25)
+Q3 = df['sales'].quantile(0.75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+print(f"正常范围: [{lower:.2f}, {upper:.2f}]")
+
+# 筛选正常数据
+df_clean = df[(df['sales'] >= lower) & (df['sales'] <= upper)]
+print(f"原始行数: {len(df)}, 清洗后行数: {len(df_clean)}")</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-k5" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h2>💡 知识点6: 数据类型转换与格式化</h2>
+                <p>确保数据类型正确是数据清洗的重要步骤，错误的类型会导致计算错误。</p>
+
+                <div class="code-block">
+                    <pre># 查看数据类型
+print(df.dtypes)
+
+# 转换数据类型
+df['order_date'] = pd.to_datetime(df['order_date'])
+df['quantity'] = df['quantity'].astype(int)
+df['sales'] = df['sales'].astype(float)
+
+# 清理字符串中的空格
+df['product_name'] = df['product_name'].str.strip()
+df['category'] = df['category'].str.upper()</pre>
+                </div>
+
+                <div class="code-runner-section">
+                    <div class="editor-header">
+                        <span class="editor-title">运行代码</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('k6')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k6')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k6')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-k6" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+print("原始数据类型:")
+print(df.dtypes)
+
+# 转换日期列
+if 'order_date' in df.columns:
+    df['order_date'] = pd.to_datetime(df['order_date'])
+    print("\n转换后日期列类型:", df['order_date'].dtype)</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-k6" class="output-box">点击"运行代码"查看输出...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h2>💡 知识点7: 字符串数据清洗</h2>
+                <p>字符串数据常包含多余的空格、特殊字符或大小写不一致的问题。</p>
+
+                <div class="code-block">
+                    <pre># 去除首尾空格
+df['product_name'] = df['product_name'].str.strip()
+
+# 统一大小写
+df['category'] = df['category'].str.lower()  # 转小写
+df['brand'] = df['brand'].str.upper()  # 转大写
+
+# 替换特殊字符
+df['address'] = df['address'].str.replace('\n', ' ')
+df['phone'] = df['phone'].str.replace(r'[^\d]', '', regex=True)
+
+# 去除数字中的逗号
+df['price'] = df['price'].str.replace(',', '').astype(float)</pre>
+                </div>
+
+                <div class="code-runner-section">
+                    <div class="editor-header">
+                        <span class="editor-title">运行代码</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('k7')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('k7')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('k7')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-k7" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+# 假设有字符串列，进行清洗
+# 去除空格示例
+if 'product_name' in df.columns:
+    df['product_name'] = df['product_name'].str.strip()
+    print("产品名称清洗完成")
+    
+# 统一大小写
+if 'category' in df.columns:
+    df['category'] = df['category'].str.upper()
+    print("分类名称已转为大写")
+    print(df['category'].head())</textarea>
+                        </div>
+                        <div class="output-container">
+                            <div id="output-k7" class="output-box">点击"运行代码"查看输出...</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="code-editor-section unified-runner">
+            <div class="editor-header">
+                <span class="editor-title">📋 总代码运行框 - 数据清洗完整示例</span>
+                <div class="editor-actions">
+                    <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                    <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                    <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
+                </div>
+            </div>
+            <div class="editor-body">
+                <div class="editor-container">
+                    <textarea id="code-main" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+print("=== 检测缺失值 ===")
+print(df.isnull().sum())
+
+print("\n=== 删除缺失值 ===")
+df_clean = df.dropna()
+print(f"清洗后行数: {len(df_clean)}")
+
+print("\n=== 检测重复 ===")
+print(f"重复行数: {df.duplicated().sum()}")</textarea>
+                </div>
+                <div class="output-container">
+                    <div id="output-main" class="output-box">点击"运行代码"查看输出...</div>
+                </div>
+            </div>
+        </div>
+        <div id="reference-main" class="answer-section" style="display: none;">
+            <h4>参考答案</h4>
+            <div class="code-block">
+                <pre>import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+print("缺失值检测:")
+print(df.isnull().sum())
+
+df_clean = df.dropna()
+print(f"\n删除重复:")
+df_unique = df_clean.drop_duplicates()
+print(f"去重后: {len(df_unique)} 行")</pre>
+            </div>
+        </div>
+    </div>
 
         <!-- 练习题 -->
         <div id="tab-practice" class="tab-content" style="display: none;">
@@ -186,7 +471,7 @@ print(high_click_stats)</textarea>
                         <span class="exercise-difficulty difficulty-easy">简单</span>
                     </div>
                     <div class="exercise-question">
-                        读取 ab_test.csv 文件，保存到变量 df 中。
+                        读取 retail_orders.csv 文件，保存到变量 df 中。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -210,7 +495,7 @@ print(high_click_stats)</textarea>
                         <div class="code-block">
                             <pre>import pandas as pd
 
-df = pd.read_csv('ab_test.csv')</pre>
+df = pd.read_csv('retail_orders.csv')</pre>
                         </div>
                     </div>
                 </div>
@@ -287,7 +572,7 @@ df = pd.read_csv('ab_test.csv')</pre>
                         <span class="exercise-difficulty difficulty-medium">中等</span>
                     </div>
                     <div class="exercise-question">
-                        按 group 分组，统计每组的用户数量。
+                        检测每列的缺失值数量。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -309,8 +594,7 @@ df = pd.read_csv('ab_test.csv')</pre>
                     <div id="answer-e6-4" class="answer-section">
                         <h4>参考答案</h4>
                         <div class="code-block">
-                            <pre>user_count = df.groupby('group')['user_id'].count()
-print(user_count)</pre>
+                            <pre>print(df.isnull().sum())</pre>
                         </div>
                     </div>
                 </div>
@@ -321,7 +605,7 @@ print(user_count)</pre>
                         <span class="exercise-difficulty difficulty-medium">中等</span>
                     </div>
                     <div class="exercise-question">
-                        计算每组的平均转化情况（conversion 的均值）。
+                        检测数据中的重复行数量。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -343,8 +627,7 @@ print(user_count)</pre>
                     <div id="answer-e6-5" class="answer-section">
                         <h4>参考答案</h4>
                         <div class="code-block">
-                            <pre>conversion_mean = df.groupby('group')['conversion'].mean()
-print(conversion_mean)</pre>
+                            <pre>print(df.duplicated().sum())</pre>
                         </div>
                     </div>
                 </div>
@@ -355,7 +638,7 @@ print(conversion_mean)</pre>
                         <span class="exercise-difficulty difficulty-medium">中等</span>
                     </div>
                     <div class="exercise-question">
-                        计算每组的消费总额（spent 的总和）。
+                        删除含有缺失值的行，保存到 df_cleaned。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -377,8 +660,7 @@ print(conversion_mean)</pre>
                     <div id="answer-e6-6" class="answer-section">
                         <h4>参考答案</h4>
                         <div class="code-block">
-                            <pre>total_spent = df.groupby('group')['spent'].sum()
-print(total_spent)</pre>
+                            <pre>df_cleaned = df.dropna()</pre>
                         </div>
                     </div>
                 </div>
@@ -389,7 +671,7 @@ print(total_spent)</pre>
                         <span class="exercise-difficulty difficulty-hard">困难</span>
                     </div>
                     <div class="exercise-question">
-                        筛选出 conversion 等于 1 的用户，并统计他们的平均 clicks。
+                        使用IQR方法处理 sales 列的异常值，筛选出正常范围内的数据。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -411,9 +693,12 @@ print(total_spent)</pre>
                     <div id="answer-e6-7" class="answer-section">
                         <h4>参考答案</h4>
                         <div class="code-block">
-                            <pre>converted_users = df[df['conversion'] == 1]
-avg_clicks = converted_users['clicks'].mean()
-print(avg_clicks)</pre>
+                            <pre>Q1 = df['sales'].quantile(0.25)
+Q3 = df['sales'].quantile(0.75)
+IQR = Q3 - Q1
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+df_cleaned = df[(df['sales'] >= lower) & (df['sales'] <= upper)]</pre>
                         </div>
                     </div>
                 </div>
@@ -424,7 +709,7 @@ print(avg_clicks)</pre>
                         <span class="exercise-difficulty difficulty-hard">困难</span>
                     </div>
                     <div class="exercise-question">
-                        计算实验组（treatment）的平均消费减去对照组（control）的平均消费，得到差异值。
+                        删除重复行，保留第一次出现的数据。
                     </div>
                     <div class="code-editor-section">
                         <div class="editor-header">
@@ -446,10 +731,7 @@ print(avg_clicks)</pre>
                     <div id="answer-e6-8" class="answer-section">
                         <h4>参考答案</h4>
                         <div class="code-block">
-                            <pre>control = df[df['group'] == 'control']['spent'].mean()
-treatment = df[df['group'] == 'treatment']['spent'].mean()
-diff = treatment - control
-print(diff)</pre>
+                            <pre>df_cleaned = df.drop_duplicates()</pre>
                         </div>
                     </div>
                 </div>
@@ -462,53 +744,58 @@ print(diff)</pre>
                 <h2>📝 复习题</h2>
                 <div id="review-quiz">
                     <div class="quiz-card" id="quiz-r6-1">
-                        <div class="quiz-question">1. 在Pandas中，用于按列分组的方法是？</div>
+                        <div class="quiz-question">1. 在Pandas中，检测缺失值的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r6-1', 0, false)">A. df.split()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-1', 1, true)" data-correct="true">B. df.groupby()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-1', 2, false)">C. df.filter()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-1', 3, false)">D. df.sort()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 0, false, 'B')">A. df.isna()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 1, true, 'B')" data-correct="true">B. df.isnull()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 2, false, 'B')">C. df.empty()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-1', 3, false, 'B')">D. df.na()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r6-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r6-2">
-                        <div class="quiz-question">2. 以下哪个方法可以同时进行多个聚合操作？</div>
+                        <div class="quiz-question">2. 删除含有缺失值的行应该使用哪个方法？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r6-2', 0, true)" data-correct="true">A. .agg()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-2', 1, false)">B. .sum()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-2', 2, false)">C. .mean()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-2', 3, false)">D. .count()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 0, true, 'A')" data-correct="true">A. dropna()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 1, false, 'A')">B. fillna()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 2, false, 'A')">C. drop()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-2', 3, false, 'A')">D. delete()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r6-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r6-3">
-                        <div class="quiz-question">3. 筛选满足条件的行应该使用？</div>
+                        <div class="quiz-question">3. 检测重复行的方法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r6-3', 0, true)" data-correct="true">A. df[条件]</div>
-                            <div class="quiz-option" onclick="selectOption('r6-3', 1, false)">B. df.select()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-3', 2, false)">C. df.query()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-3', 3, false)">D. df.find()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 0, false, 'C')">A. df.duplicate()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 1, false, 'C')">B. df.isduplicate()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 2, true, 'C')" data-correct="true">C. df.duplicated()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-3', 3, false, 'C')">D. df.has_duplicates()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r6-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r6-4">
-                        <div class="quiz-question">4. 计算平均值的方法是？</div>
+                        <div class="quiz-question">4. IQR方法中，正常数据范围是多少倍IQR？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r6-4', 0, false)">A. .sum()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-4', 1, true)" data-correct="true">B. .mean()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-4', 2, false)">C. .median()</div>
-                            <div class="quiz-option" onclick="selectOption('r6-4', 3, false)">D. .count()</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 0, false, 'B')">A. 1倍</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 1, true, 'B')" data-correct="true">B. 1.5倍</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 2, false, 'B')">C. 2倍</div>
+                            <div class="quiz-option" onclick="selectOption('r6-4', 3, false, 'B')">D. 3倍</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r6-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r6-5">
-                        <div class="quiz-question">5. 在A/B测试中，treatment组通常是指？</div>
+                        <div class="quiz-question">5. 填充缺失值时，用均值填充适用于哪种类型的列？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r6-5', 0, false)">A. 对照组</div>
-                            <div class="quiz-option" onclick="selectOption('r6-5', 1, true)" data-correct="true">B. 实验组</div>
-                            <div class="quiz-option" onclick="selectOption('r6-5', 2, false)">C. 测试组</div>
-                            <div class="quiz-option" onclick="selectOption('r6-5', 3, false)">D. 空白组</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 0, false, 'A')">A. 分类变量</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 1, true, 'A')" data-correct="true">B. 数值变量</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 2, false, 'A')">C. 日期变量</div>
+                            <div class="quiz-option" onclick="selectOption('r6-5', 3, false, 'A')">D. 文本变量</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r6-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -522,53 +809,58 @@ print(diff)</pre>
                 <h2>🎯 测试题</h2>
                 <div id="final-quiz">
                     <div class="quiz-card" id="quiz-q6-1">
-                        <div class="quiz-question">1. df.groupby('group').agg({'user_id': 'count'}) 会做什么？</div>
+                        <div class="quiz-question">1. 以下哪个方法可以填充缺失值？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q6-1', 0, false)">A. 计算每组的用户ID总和</div>
-                            <div class="quiz-option" onclick="selectOption('q6-1', 1, true)" data-correct="true">B. 统计每组的用户数量</div>
-                            <div class="quiz-option" onclick="selectOption('q6-1', 2, false)">C. 计算用户ID的平均值</div>
-                            <div class="quiz-option" onclick="selectOption('q6-1', 3, false)">D. 对用户ID进行排序</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 0, false, 'B')">A. dropna()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 1, true, 'B')" data-correct="true">B. fillna()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 2, false, 'B')">C. drop()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-1', 3, false, 'B')">D. remove()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q6-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q6-2">
-                        <div class="quiz-question">2. 转化率通常怎么计算？</div>
+                        <div class="quiz-question">2. 删除重复行并保留第一次出现的数据，应该使用？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q6-2', 0, true)" data-correct="true">A. 转化用户数 / 总用户数</div>
-                            <div class="quiz-option" onclick="selectOption('q6-2', 1, false)">B. 总用户数 / 转化用户数</div>
-                            <div class="quiz-option" onclick="selectOption('q6-2', 2, false)">C. 点击数 / 用户数</div>
-                            <div class="quiz-option" onclick="selectOption('q6-2', 3, false)">D. 消费金额 / 用户数</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 0, true, 'A')" data-correct="true">A. drop_duplicates()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 1, false, 'A')">B. remove_duplicates()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 2, false, 'A')">C. delete_duplicates()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-2', 3, false, 'A')">D. clear_duplicates()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q6-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q6-3">
-                        <div class="quiz-question">3. 筛选 'group' 列等于 'treatment' 的数据，正确的写法是？</div>
+                        <div class="quiz-question">3. 将字符串列去除首尾空格，应该使用？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q6-3', 0, true)" data-correct="true">A. df[df['group'] == 'treatment']</div>
-                            <div class="quiz-option" onclick="selectOption('q6-3', 1, false)">B. df['group'] == 'treatment'</div>
-                            <div class="quiz-option" onclick="selectOption('q6-3', 2, false)">C. df.filter(group='treatment')</div>
-                            <div class="quiz-option" onclick="selectOption('q6-3', 3, false)">D. df.select(group='treatment')</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 0, false, 'A')">A. .trim()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 1, false, 'A')">B. .strip()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 2, true, 'A')" data-correct="true">C. .str.strip()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-3', 3, false, 'A')">D. .clean()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q6-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q6-4">
-                        <div class="quiz-question">4. 以下哪个聚合函数会返回总和？</div>
+                        <div class="quiz-question">4. IQR是指什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q6-4', 0, true)" data-correct="true">A. .sum()</div>
-                            <div class="quiz-option" onclick="selectOption('q6-4', 1, false)">B. .mean()</div>
-                            <div class="quiz-option" onclick="selectOption('q6-4', 2, false)">C. .count()</div>
-                            <div class="quiz-option" onclick="selectOption('q6-4', 3, false)">D. .median()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 0, false, 'B')">A. 均值与标准差的比值</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 1, false, 'B')">B. 最大值与最小值的差</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 2, true, 'B')" data-correct="true">C. 第三四分位数与第一四分位数的差</div>
+                            <div class="quiz-option" onclick="selectOption('q6-4', 3, false, 'B')">D. 数据个数</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q6-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q6-5">
-                        <div class="quiz-question">5. 在A/B测试中，比较两组表现时，以下说法正确的是？</div>
+                        <div class="quiz-question">5. 转换日期类型应该使用哪个方法？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q6-5', 0, false)">A. 只看样本量即可</div>
-                            <div class="quiz-option" onclick="selectOption('q6-5', 1, false)">B. 只看转化率即可</div>
-                            <div class="quiz-option" onclick="selectOption('q6-5', 2, true)" data-correct="true">C. 需要综合转化率、消费、点击等多个指标</div>
-                            <div class="quiz-option" onclick="selectOption('q6-5', 3, false)">D. 只看消费金额即可</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 0, false, 'C')">A. .to_date()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 1, false, 'C')">B. .parse_date()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 2, true, 'C')" data-correct="true">C. pd.to_datetime()</div>
+                            <div class="quiz-option" onclick="selectOption('q6-5', 3, false, 'C')">D. .date()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q6-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>

@@ -1,5 +1,20 @@
 // 模拟数据集
 const Datasets = {
+    sales_data: {
+        columns: ['sale_id', 'product', 'quantity', 'price', 'region', 'sale_date', 'customer_id'],
+        data: [
+            ['S001', 'Laptop', '3', '899.99', 'North', '2023-01-15', 'C101'],
+            ['S002', 'Mouse', '5', '29.99', 'South', '2023-01-18', 'C102'],
+            ['S003', 'Keyboard', '4', '49.99', 'East', '2023-02-10', 'C103'],
+            ['S004', 'Monitor', '2', '299.99', 'West', '2023-02-25', 'C104'],
+            ['S005', 'Laptop', '1', '999.99', 'North', '2023-03-05', 'C105'],
+            ['S006', 'Mouse', '8', '29.99', 'South', '2023-03-20', 'C106'],
+            ['S007', 'Keyboard', '3', '49.99', 'East', '2023-04-12', 'C107'],
+            ['S008', 'Monitor', '2', '299.99', 'West', '2023-04-28', 'C108'],
+            ['S009', 'Laptop', '4', '999.99', 'North', '2023-05-15', 'C109'],
+            ['S010', 'Mouse', '6', '29.99', 'South', '2023-05-30', 'C110']
+        ]
+    },
     retail_orders: {
         columns: ['order_id', 'product', 'quantity', 'price', 'region', 'order_date', 'customer_id'],
         data: [
@@ -121,9 +136,11 @@ class PandasSimulator {
             const varName = match[1];
             const filename = match[2];
             let datasetName = filename.replace('.csv', '');
-            if (Datasets[datasetName]) {
-                this.dataframes[varName] = Datasets[datasetName];
-                return `>>> ${line}\n已加载 ${filename}，共 ${Datasets[datasetName].data.length} 行，${Datasets[datasetName].columns.length} 列`;
+            // 支持 sales_data 等数据集的不区分大小写匹配
+            const datasetKey = Object.keys(Datasets).find(key => key.toLowerCase() === datasetName.toLowerCase());
+            if (datasetKey) {
+                this.dataframes[varName] = Datasets[datasetKey];
+                return `>>> ${line}\n已加载 ${filename}，共 ${Datasets[datasetKey].data.length} 行，${Datasets[datasetKey].columns.length} 列`;
             }
             return `>>> ${line}\n已加载 ${filename} (模拟数据)`;
         }
@@ -320,16 +337,75 @@ function showAnswer(exerciseId) {
     answerSection.classList.toggle('show');
 }
 
+// 重置代码
+function resetCode(editorId) {
+    const textarea = document.getElementById(`code-${editorId}`);
+    const output = document.getElementById(`output-${editorId}`);
+    
+    const defaultCodes = {
+        'main': `import pandas as pd
+
+df = pd.read_csv('sales_data.csv')
+df['sale_date'] = pd.to_datetime(df['sale_date'])
+df['year'] = df['sale_date'].dt.year
+df['month'] = df['sale_date'].dt.month
+df['total'] = df['quantity'] * df['price']
+
+df_sorted = df.sort_values('sale_date')
+print(df_sorted.head(10))
+
+monthly_sales = df.groupby('month')['total'].sum()
+print(monthly_sales)`
+    };
+    
+    textarea.value = defaultCodes[editorId] || '';
+    output.textContent = '点击"运行代码"查看输出...';
+}
+
+// 显示参考答案
+function showReference(editorId) {
+    const output = document.getElementById(`output-${editorId}`);
+    
+    const references = {
+        'main': `参考答案：
+
+import pandas as pd
+
+# 读取数据
+df = pd.read_csv('sales_data.csv')
+
+# 转换日期格式
+df['sale_date'] = pd.to_datetime(df['sale_date'])
+
+# 提取时间组件
+df['year'] = df['sale_date'].dt.year
+df['month'] = df['sale_date'].dt.month
+
+# 计算总价
+df['total'] = df['quantity'] * df['price']
+
+# 按日期排序
+df_sorted = df.sort_values('sale_date')
+print(df_sorted.head(10))
+
+# 按月聚合
+monthly_sales = df.groupby('month')['total'].sum()
+print(monthly_sales)`
+    };
+    
+    output.textContent = references[editorId] || '暂无参考答案';
+}
+
 // 测验功能
 let quizAnswers = {};
 
-function selectOption(quizId, optionIndex, isCorrect) {
+function selectOption(quizId, optionIndex, isCorrect, correctAnswer) {
     const options = document.querySelectorAll(`#quiz-${quizId} .quiz-option`);
     options.forEach((opt, idx) => {
         opt.classList.remove('selected', 'correct', 'incorrect');
     });
     options[optionIndex].classList.add('selected');
-    quizAnswers[quizId] = isCorrect;
+    quizAnswers[quizId] = { isCorrect, correctAnswer };
 }
 
 function checkQuiz(containerId) {
@@ -340,6 +416,8 @@ function checkQuiz(containerId) {
     
     quizCards.forEach(card => {
         const options = card.querySelectorAll('.quiz-option');
+        const answerDiv = card.querySelector('.quiz-answer');
+        
         options.forEach(opt => {
             if (opt.dataset.correct === 'true') {
                 opt.classList.add('correct');
@@ -347,9 +425,17 @@ function checkQuiz(containerId) {
                 opt.classList.add('incorrect');
             }
         });
+        
+        if (answerDiv) {
+            const quizId = card.id.replace('quiz-', '');
+            if (quizAnswers[quizId] && quizAnswers[quizId].correctAnswer) {
+                answerDiv.innerHTML = `<strong>正确答案：${quizAnswers[quizId].correctAnswer}</strong>`;
+                answerDiv.style.display = 'block';
+            }
+        }
     });
     
-    correct = Object.values(quizAnswers).filter(v => v).length;
+    correct = Object.values(quizAnswers).filter(v => v.isCorrect).length;
     
     const scoreDiv = document.createElement('div');
     scoreDiv.className = 'quiz-score';
@@ -363,6 +449,7 @@ function checkQuiz(containerId) {
 // 练习题自动评分
 function evaluateExercise(exerciseId, code) {
     const checks = {
+        // 项目01
         'e1-1': code.includes('pd.read_csv'),
         'e1-2': code.includes('.head'),
         'e1-3': code.includes('.info'),
@@ -370,7 +457,97 @@ function evaluateExercise(exerciseId, code) {
         'e1-5': code.includes('.fillna'),
         'e1-6': code.includes('.dropna'),
         'e1-7': code.includes('.to_datetime'),
-        'e1-8': code.includes('*') && code.includes('quantity') && code.includes('price')
+        'e1-8': code.includes('*') && code.includes('quantity') && code.includes('price'),
+        
+        // 项目02 - groupby分组聚合
+        'e2-1': code.includes('.groupby') && code.includes('.sum'),
+        'e2-2': code.includes('.groupby') && code.includes('.mean'),
+        'e2-3': code.includes('.groupby') && code.includes('.median'),
+        'e2-4': code.includes('.groupby') && code.includes('[') && code.includes(','),
+        'e2-5': code.includes('.groupby') && code.includes('.sort_values'),
+        'e2-6': code.includes('.agg') && code.includes('[') && code.includes('sum') && code.includes('mean'),
+        'e2-7': code.includes('.agg') && code.includes('{'),
+        'e2-8': code.includes('.groupby') && code.includes('.sum') && code.includes('.head'),
+        
+        // 项目03 - 购物篮分析
+        'e3-1': code.includes('len(df)'),
+        'e3-2': code.includes('.str.split'),
+        'e3-3': code.includes('.str.split') && code.includes('.apply'),
+        'e3-4': code.includes('.str.contains'),
+        'e3-5': code.includes('Counter') || code.includes('collections'),
+        'e3-6': code.includes('.mean') && code.includes('item_count'),
+        'e3-7': code.includes('.sort_values') && code.includes('.head'),
+        'e3-8': code.includes('.str.contains') && code.includes('&'),
+        
+        // 项目04 - 客户聚类分析
+        'e4-1': code.includes('.mean') && code.includes('logins'),
+        'e4-2': code.includes('.max') && code.includes('purchases'),
+        'e4-3': code.includes('.describe'),
+        'e4-4': code.includes('.groupby') && code.includes('gender') && code.includes('age'),
+        'e4-5': code.includes('== 0') && code.includes('purchases'),
+        'e4-6': code.includes('.sum') && code.includes('purchases'),
+        'e4-7': code.includes('.sort_values') && code.includes('['),
+        'e4-8': code.includes('age') && code.includes('<'),
+        
+        // 项目05 - 数据可视化
+        'e5-1': code.includes('*') && code.includes('quantity') && code.includes('price'),
+        'e5-2': code.includes('.sum') && code.includes('total_sales'),
+        'e5-3': code.includes('.idxmax') || (code.includes('.sort_values') && code.includes('.head')),
+        'e5-4': code.includes('.groupby') && code.includes('region') && code.includes('.mean'),
+        'e5-5': code.includes('.idxmax') && code.includes('quantity'),
+        'e5-6': code.includes('.agg') && code.includes('quantity') && code.includes('price'),
+        'e5-7': code.includes('.groupby') && code.includes('product') && code.includes('region'),
+        'e5-8': code.includes('.agg') && code.includes('quantity') && code.includes('total_sales'),
+        
+        // 项目06 - 数据清洗
+        'e6-1': code.includes('pd.read_csv'),
+        'e6-2': code.includes('.isnull') || code.includes('.isna'),
+        'e6-3': code.includes('.dropna'),
+        'e6-4': code.includes('.fillna'),
+        'e6-5': code.includes('.duplicated') || code.includes('.drop_duplicates'),
+        'e6-6': code.includes('.duplicated') && code.includes('.sum'),
+        'e6-7': code.includes('.drop_duplicates'),
+        'e6-8': code.includes('.str.lower') || code.includes('.str.upper') || code.includes('.str.strip'),
+        
+        // 项目07 - 时间序列分析
+        'e7-1': code.includes('pd.read_csv'),
+        'e7-2': code.includes('.to_datetime'),
+        'e7-3': code.includes('.dt.year') || (code.includes('.dt') && code.includes('year')),
+        'e7-4': code.includes('.dt.month') || (code.includes('.dt') && code.includes('month')),
+        'e7-5': code.includes('*') && code.includes('quantity') && code.includes('price'),
+        'e7-6': code.includes('.groupby') && code.includes('month') && code.includes('.sum'),
+        'e7-7': code.includes('.sort_values') && code.includes('sale_date'),
+        'e7-8': code.includes('.set_index') && code.includes('sale_date'),
+        
+        // 项目08 - 特征工程
+        'e8-1': code.includes('pd.read_csv'),
+        'e8-2': code.includes('.info'),
+        'e8-3': code.includes('/') && code.includes('purchases'),
+        'e8-4': code.includes('.map'),
+        'e8-5': code.includes('pd.cut') || code.includes('.cut'),
+        'e8-6': code.includes('mean()') && code.includes('std()'),
+        'e8-7': code.includes('>') && code.includes('1000') && code.includes('.astype'),
+        'e8-8': code.includes('np.log') || code.includes('.log'),
+        
+        // 项目09 - 异常值检测
+        'e9-1': code.includes('pd.read_csv'),
+        'e9-2': code.includes('.describe'),
+        'e9-3': code.includes('.quantile') && code.includes('0.25'),
+        'e9-4': code.includes('.quantile') && code.includes('0.75') && code.includes('IQR'),
+        'e9-5': code.includes('1.5') && code.includes('IQR') && code.includes('|'),
+        'e9-6': code.includes('.mean') && code.includes('.std'),
+        'e9-7': code.includes('3') && code.includes('std') && code.includes('|'),
+        'e9-8': code.includes('.median') && code.includes('.loc'),
+        
+        // 项目10 - 多数据集合并
+        'e10-1': code.includes('pd.read_csv') && code.includes('orders') && code.includes('users'),
+        'e10-2': code.includes('.concat') && code.includes('ignore_index'),
+        'e10-3': code.includes('.concat') && code.includes('axis=1'),
+        'e10-4': code.includes('.merge') && code.includes('inner'),
+        'e10-5': code.includes('.merge') && code.includes('left'),
+        'e10-6': code.includes('.merge') && code.includes('outer'),
+        'e10-7': code.includes('left_on') || code.includes('right_on'),
+        'e10-8': code.includes('.drop_duplicates')
     };
     
     return checks[exerciseId] || false;

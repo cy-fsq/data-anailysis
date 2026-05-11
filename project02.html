@@ -52,146 +52,268 @@
             </div>
 
             <div class="content-section">
-                <h2>💻 实战练习</h2>
+                <h2>📚 知识点讲解</h2>
                 
-                <h3>1. 加载数据并查看</h3>
-                <p>先加载数据，熟悉数据结构。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo1')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo1" class="code-input">import pandas as pd
-
-# 读取数据
-df = pd.read_csv('retail_orders.csv')
-
-# 查看前几行
-print(df.head())</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo1" class="output-box">点击"运行代码"查看输出...</div>
+                <div class="knowledge-card">
+                    <h3>什么是分组聚合？</h3>
+                    <div class="knowledge-content">
+                        <p>分组聚合（GroupBy）是数据分析中最强大的操作之一，它允许我们：</p>
+                        <ul>
+                            <li>按一个或多个列对数据进行分组</li>
+                            <li>对每个组应用聚合函数（求和、平均、计数等）</li>
+                            <li>分析数据的分布和模式</li>
+                        </ul>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>groupby 的工作原理可以概括为：split（拆分）- apply（应用）- combine（合并）
                         </div>
                     </div>
                 </div>
 
-                <h3>2. 按产品分组并求和</h3>
-                <p>使用 groupby 按产品分组，计算各产品的销售总量和总金额。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo2')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>一、基本分组操作</h3>
+                    
+                    <div class="sub-section">
+                        <h4>1.1 按单列分组</h4>
+                        <p>使用 groupby() 方法按单个列分组，然后应用聚合函数。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按产品分组并求和</span>
+product_group = df.groupby(<span class="string">'product'</span>).sum()
+
+<span class="function">print</span>(product_group)</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo2" class="code-input"># 按产品分组并求和
-product_group = df.groupby('product').sum()
 
-print(product_group)</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo2" class="output-box">点击"运行代码"查看输出...</div>
+                    <div class="sub-section">
+                        <h4>1.2 选择特定列聚合</h4>
+                        <p>可以只对特定列进行聚合操作，提高效率。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 只对 quantity 列求和</span>
+product_qty = df.groupby(<span class="string">'product'</span>)[<span class="string">'quantity'</span>].sum()
+
+<span class="function">print</span>(product_qty)</pre>
                         </div>
                     </div>
-                </div>
 
-                <h3>3. 按地区分组并计算均值</h3>
-                <p>计算各地区的平均价格和平均订单量。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo3')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo3" class="code-input"># 按地区分组并计算均值
-region_mean = df.groupby('region').mean()
+                    <div class="sub-section">
+                        <h4>1.3 按多列分组</h4>
+                        <p>传入列名列表，可以按多个维度进行分组。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按产品和地区两个维度分组</span>
+multi_group = df.groupby([<span class="string">'product'</span>, <span class="string">'region'</span>]).sum()
 
-print(region_mean)</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo3" class="output-box">点击"运行代码"查看输出...</div>
+<span class="function">print</span>(multi_group)</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>4. 多维度分组</h3>
-                <p>按产品和地区两个维度进行分组分析。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo4')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>二、常用聚合函数</h3>
+                    
+                    <div class="sub-section">
+                        <h4>2.1 sum() - 求和</h4>
+                        <p>计算每组的总和，常用于计算总销售额、总数量等。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按地区分组计算总销量</span>
+region_sales = df.groupby(<span class="string">'region'</span>)[<span class="string">'quantity'</span>].sum()
+
+<span class="function">print</span>(region_sales)</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo4" class="code-input"># 按产品和地区分组
-multi_group = df.groupby(['product', 'region']).sum()
 
-print(multi_group)</textarea>
+                    <div class="sub-section">
+                        <h4>2.2 mean() - 均值</h4>
+                        <p>计算每组的平均值，常用于计算平均价格、平均订单量等。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按产品分组计算平均价格</span>
+product_mean = df.groupby(<span class="string">'product'</span>)[<span class="string">'price'</span>].mean()
+
+<span class="function">print</span>(product_mean)</pre>
                         </div>
-                        <div class="output-container">
-                            <div id="output-demo4" class="output-box">点击"运行代码"查看输出...</div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.3 count() - 计数</h4>
+                        <p>计算每组的非缺失值数量，常用于统计订单数。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按地区统计订单数量</span>
+region_count = df.groupby(<span class="string">'region'</span>)[<span class="string">'order_id'</span>].count()
+
+<span class="function">print</span>(region_count)</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>2.4 median() - 中位数</h4>
+                        <p>计算每组的中位数，适合处理有异常值的数据。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按产品计算价格中位数</span>
+product_median = df.groupby(<span class="string">'product'</span>)[<span class="string">'price'</span>].median()
+
+<span class="function">print</span>(product_median)</pre>
                         </div>
                     </div>
                 </div>
 
-                <h3>5. 分组结果排序</h3>
-                <p>对分组后的结果按销量排序，找出最畅销产品。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo5')">运行代码</button>
+                <div class="knowledge-card">
+                    <h3>三、高级聚合技巧</h3>
+                    
+                    <div class="sub-section">
+                        <h4>3.1 使用 agg() 应用多个函数</h4>
+                        <p>agg() 允许同时对同一列应用多个聚合函数。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 同时计算 sum 和 mean</span>
+product_stats = df.groupby(<span class="string">'product'</span>)[<span class="string">'quantity'</span>].agg([<span class="string">'sum'</span>, <span class="string">'mean'</span>])
+
+<span class="function">print</span>(product_stats)</pre>
                         </div>
                     </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo5" class="code-input"># 按产品分组并求和
-product_group = df.groupby('product').sum()
 
-# 按销量降序排序
-sorted_product = product_group.sort_values('quantity', ascending=False)
-
-print(sorted_product)</textarea>
-                        </div>
-                        <div class="output-container">
-                            <div id="output-demo5" class="output-box">点击"运行代码"查看输出...</div>
-                        </div>
-                    </div>
-                </div>
-
-                <h3>6. 多维度聚合</h3>
-                <p>对同一列应用多个聚合函数，同时获取多个统计指标。</p>
-                <div class="code-editor-section">
-                    <div class="editor-header">
-                        <span class="editor-title">代码编辑器</span>
-                        <div class="editor-actions">
-                            <button class="btn btn-secondary" onclick="runCode('demo6')">运行代码</button>
-                        </div>
-                    </div>
-                    <div class="editor-body">
-                        <div class="editor-container">
-                            <textarea id="code-demo6" class="code-input"># 按产品分组并同时计算多个指标
-product_stats = df.groupby('product').agg({
-    'quantity': ['sum', 'mean', 'count'],
-    'price': ['sum', 'mean']
+                    <div class="sub-section">
+                        <h4>3.2 对不同列应用不同函数</h4>
+                        <p>可以为不同列指定不同的聚合函数。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 对 quantity 求和，对 price 求均值</span>
+product_agg = df.groupby(<span class="string">'product'</span>).agg({
+    <span class="string">'quantity'</span>: <span class="string">'sum'</span>,
+    <span class="string">'price'</span>: <span class="string">'mean'</span>
 })
 
-print(product_stats)</textarea>
+<span class="function">print</span>(product_agg)</pre>
+                        </div>
+                    </div>
+
+                    <div class="sub-section">
+                        <h4>3.3 分组后排序</h4>
+                        <p>对分组结果进行排序，找出最大/最小的组。</p>
+                        <div class="code-block">
+                            <pre><span class="comment"># 按产品分组并排序</span>
+product_group = df.groupby(<span class="string">'product'</span>)[<span class="string">'quantity'</span>].sum()
+sorted_result = product_group.sort_values(ascending=<span class="keyword">False</span>)
+
+<span class="function">print</span>(sorted_result)</pre>
+                        </div>
+                        <div class="tip-box">
+                            <strong>💡 小贴士：</strong>ascending=False 表示降序排序，ascending=True 表示升序排序（默认）
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>💻 代码实战</h2>
+                <p>在下方代码编辑器中编写并运行完整的分组聚合代码：</p>
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <span class="editor-title">02-groupby/main.py</span>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                            <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                            <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-container">
+                            <textarea id="code-main" class="code-input"># 分组聚合实战
+# 请在这里编写完整的分组聚合代码
+
+# 1. 导入必要的库
+
+
+# 2. 读取数据
+
+
+# 3. 按产品分组计算总销量
+
+
+# 4. 按地区分组计算平均价格
+
+
+# 5. 按产品和地区多维度分组
+
+
+# 6. 使用 agg() 同时计算多个指标
+
+
+# 7. 对分组结果排序
+
+
+# 8. 输出结果</textarea>
                         </div>
                         <div class="output-container">
-                            <div id="output-demo6" class="output-box">点击"运行代码"查看输出...</div>
+                            <div id="output-main" class="output-box">点击"运行代码"按钮执行</div>
                         </div>
+                    </div>
+                </div>
+                <div id="reference-main" class="answer-section" style="display: none;">
+                    <h4>参考答案</h4>
+                    <div class="code-block">
+                        <pre><span class="keyword">import</span> <span class="function">pandas</span> <span class="keyword">as</span> pd
+
+<span class="comment"># 读取数据</span>
+df = pd.read_csv(<span class="string">'retail_orders.csv'</span>)
+
+<span class="comment"># 按产品分组计算总销量</span>
+product_sales = df.groupby(<span class="string">'product'</span>)[<span class="string">'quantity'</span>].sum()
+<span class="function">print</span>(<span class="string">"各产品销量:"</span>)
+<span class="function">print</span>(product_sales)
+
+<span class="comment"># 按地区分组计算平均价格</span>
+region_price = df.groupby(<span class="string">'region'</span>)[<span class="string">'price'</span>].mean()
+<span class="function">print</span>(<span class="string">"\n各地区平均价格:"</span>)
+<span class="function">print</span>(region_price)
+
+<span class="comment"># 多维度分组</span>
+multi_group = df.groupby([<span class="string">'product'</span>, <span class="string">'region'</span>])[<span class="string">'quantity'</span>].sum()
+<span class="function">print</span>(<span class="string">"\n产品地区销量:"</span>)
+<span class="function">print</span>(multi_group)
+
+<span class="comment"># 使用 agg() 计算多个指标</span>
+product_stats = df.groupby(<span class="string">'product'</span>).agg({
+    <span class="string">'quantity'</span>: [<span class="string">'sum'</span>, <span class="string">'mean'</span>],
+    <span class="string">'price'</span>: <span class="string">'mean'</span>
+})
+<span class="function">print</span>(<span class="string">"\n产品统计:"</span>)
+<span class="function">print</span>(product_stats)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-editor-section unified-runner">
+                <div class="editor-header">
+                    <span class="editor-title">📋 总代码运行框</span>
+                    <div class="editor-actions">
+                        <button class="btn btn-primary" onclick="runCode('main')">运行代码</button>
+                        <button class="btn btn-secondary" onclick="resetCode('main')">重置代码</button>
+                        <button class="btn btn-secondary" onclick="showReference('main')">显示参考答案</button>
+                    </div>
+                </div>
+                <div class="editor-body">
+                    <div class="editor-container">
+                        <textarea id="code-main" class="code-input">import pandas as pd
+
+df = pd.read_csv('retail_orders.csv')
+
+product_sales = df.groupby('product')['quantity'].sum()
+print("各产品销量:")
+print(product_sales)
+
+region_price = df.groupby('region')['price'].mean()
+print("\n各地区平均价格:")
+print(region_price)
+
+multi_group = df.groupby(['product', 'region'])['quantity'].sum()
+print("\n产品地区销量:")
+print(multi_group)
+
+product_stats = df.groupby('product').agg({
+    'quantity': ['sum', 'mean'],
+    'price': 'mean'
+})
+print("\n产品统计:")
+print(product_stats)</textarea>
+                    </div>
+                    <div class="output-container">
+                        <div id="output-main" class="output-box">点击"运行代码"查看输出...</div>
                     </div>
                 </div>
             </div>
@@ -487,51 +609,56 @@ print(sorted_product.head(3))</pre>
                     <div class="quiz-card" id="quiz-r2-1">
                         <div class="quiz-question">1. 在 Pandas 中，用于分组聚合的函数是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2-1', 0, false)">A. pd.group()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-1', 1, true)" data-correct="true">B. .groupby()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-1', 2, false)">C. df.aggregate()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-1', 3, false)">D. df.sort()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-1', 0, false, 'B')">A. pd.group()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-1', 1, true, 'B')" data-correct="true">B. .groupby()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-1', 2, false, 'B')">C. df.aggregate()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-1', 3, false, 'B')">D. df.sort()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r2-2">
                         <div class="quiz-question">2. 下列哪个不是常用的聚合函数？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2-2', 0, false)">A. sum()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-2', 1, false)">B. mean()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-2', 2, true)" data-correct="true">C. concat()</div>
-                            <div class="quiz-option" onclick="selectOption('r2-2', 3, false)">D. count()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-2', 0, false, 'C')">A. sum()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-2', 1, false, 'C')">B. mean()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-2', 2, true, 'C')" data-correct="true">C. concat()</div>
+                            <div class="quiz-option" onclick="selectOption('r2-2', 3, false, 'C')">D. count()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r2-3">
                         <div class="quiz-question">3. 按多个列分组的正确写法是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2-3', 0, false)">A. df.groupby('col1').groupby('col2')</div>
-                            <div class="quiz-option" onclick="selectOption('r2-3', 1, true)" data-correct="true">B. df.groupby(['col1', 'col2'])</div>
-                            <div class="quiz-option" onclick="selectOption('r2-3', 2, false)">C. df.groupby('col1', 'col2')</div>
-                            <div class="quiz-option" onclick="selectOption('r2-3', 3, false)">D. df.groupby('col1+col2')</div>
+                            <div class="quiz-option" onclick="selectOption('r2-3', 0, false, 'B')">A. df.groupby('col1').groupby('col2')</div>
+                            <div class="quiz-option" onclick="selectOption('r2-3', 1, true, 'B')" data-correct="true">B. df.groupby(['col1', 'col2'])</div>
+                            <div class="quiz-option" onclick="selectOption('r2-3', 2, false, 'B')">C. df.groupby('col1', 'col2')</div>
+                            <div class="quiz-option" onclick="selectOption('r2-3', 3, false, 'B')">D. df.groupby('col1+col2')</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r2-4">
                         <div class="quiz-question">4. sort_values(ascending=False) 的作用是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2-4', 0, false)">A. 升序排序</div>
-                            <div class="quiz-option" onclick="selectOption('r2-4', 1, true)" data-correct="true">B. 降序排序</div>
-                            <div class="quiz-option" onclick="selectOption('r2-4', 2, false)">C. 随机排序</div>
-                            <div class="quiz-option" onclick="selectOption('r2-4', 3, false)">D. 逆序排列</div>
+                            <div class="quiz-option" onclick="selectOption('r2-4', 0, false, 'B')">A. 升序排序</div>
+                            <div class="quiz-option" onclick="selectOption('r2-4', 1, true, 'B')" data-correct="true">B. 降序排序</div>
+                            <div class="quiz-option" onclick="selectOption('r2-4', 2, false, 'B')">C. 随机排序</div>
+                            <div class="quiz-option" onclick="selectOption('r2-4', 3, false, 'B')">D. 逆序排列</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-r2-5">
                         <div class="quiz-question">5. agg() 函数的作用是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('r2-5', 0, false)">A. 只计算总和</div>
-                            <div class="quiz-option" onclick="selectOption('r2-5', 1, false)">B. 只计算平均值</div>
-                            <div class="quiz-option" onclick="selectOption('r2-5', 2, true)" data-correct="true">C. 同时应用多个聚合函数</div>
-                            <div class="quiz-option" onclick="selectOption('r2-5', 3, false)">D. 删除缺失值</div>
+                            <div class="quiz-option" onclick="selectOption('r2-5', 0, false, 'C')">A. 只计算总和</div>
+                            <div class="quiz-option" onclick="selectOption('r2-5', 1, false, 'C')">B. 只计算平均值</div>
+                            <div class="quiz-option" onclick="selectOption('r2-5', 2, true, 'C')" data-correct="true">C. 同时应用多个聚合函数</div>
+                            <div class="quiz-option" onclick="selectOption('r2-5', 3, false, 'C')">D. 删除缺失值</div>
                         </div>
+                        <div class="quiz-answer" id="answer-r2-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('review-quiz')" style="margin-top: 20px;">提交答案</button>
@@ -546,51 +673,56 @@ print(sorted_product.head(3))</pre>
                     <div class="quiz-card" id="quiz-q2-1">
                         <div class="quiz-question">1. df.groupby('product').sum() 会返回什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2-1', 0, false)">A. 各产品的平均值</div>
-                            <div class="quiz-option" onclick="selectOption('q2-1', 1, true)" data-correct="true">B. 各产品的总和</div>
-                            <div class="quiz-option" onclick="selectOption('q2-1', 2, false)">C. 各产品的计数</div>
-                            <div class="quiz-option" onclick="selectOption('q2-1', 3, false)">D. 各产品的中位数</div>
+                            <div class="quiz-option" onclick="selectOption('q2-1', 0, false, 'B')">A. 各产品的平均值</div>
+                            <div class="quiz-option" onclick="selectOption('q2-1', 1, true, 'B')" data-correct="true">B. 各产品的总和</div>
+                            <div class="quiz-option" onclick="selectOption('q2-1', 2, false, 'B')">C. 各产品的计数</div>
+                            <div class="quiz-option" onclick="selectOption('q2-1', 3, false, 'B')">D. 各产品的中位数</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2-1"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q2-2">
                         <div class="quiz-question">2. 要对分组结果进行排序，应该使用什么方法？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2-2', 0, false)">A. sort()</div>
-                            <div class="quiz-option" onclick="selectOption('q2-2', 1, true)" data-correct="true">B. sort_values()</div>
-                            <div class="quiz-option" onclick="selectOption('q2-2', 2, false)">C. order()</div>
-                            <div class="quiz-option" onclick="selectOption('q2-2', 3, false)">D. arrange()</div>
+                            <div class="quiz-option" onclick="selectOption('q2-2', 0, false, 'B')">A. sort()</div>
+                            <div class="quiz-option" onclick="selectOption('q2-2', 1, true, 'B')" data-correct="true">B. sort_values()</div>
+                            <div class="quiz-option" onclick="selectOption('q2-2', 2, false, 'B')">C. order()</div>
+                            <div class="quiz-option" onclick="selectOption('q2-2', 3, false, 'B')">D. arrange()</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2-2"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q2-3">
                         <div class="quiz-question">3. 下列关于 groupby 的说法，正确的是？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2-3', 0, false)">A. 只能按单个列分组</div>
-                            <div class="quiz-option" onclick="selectOption('q2-3', 1, false)">B. 分组后只能使用 sum() 聚合</div>
-                            <div class="quiz-option" onclick="selectOption('q2-3', 2, true)" data-correct="true">C. 可以按多个列分组</div>
-                            <div class="quiz-option" onclick="selectOption('q2-3', 3, false)">D. 分组后不能进行排序</div>
+                            <div class="quiz-option" onclick="selectOption('q2-3', 0, false, 'C')">A. 只能按单个列分组</div>
+                            <div class="quiz-option" onclick="selectOption('q2-3', 1, false, 'C')">B. 分组后只能使用 sum() 聚合</div>
+                            <div class="quiz-option" onclick="selectOption('q2-3', 2, true, 'C')" data-correct="true">C. 可以按多个列分组</div>
+                            <div class="quiz-option" onclick="selectOption('q2-3', 3, false, 'C')">D. 分组后不能进行排序</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2-3"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q2-4">
                         <div class="quiz-question">4. df.groupby('product')['quantity'].agg(['sum', 'mean']) 会返回什么？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2-4', 0, false)">A. 只返回 sum</div>
-                            <div class="quiz-option" onclick="selectOption('q2-4', 1, false)">B. 只返回 mean</div>
-                            <div class="quiz-option" onclick="selectOption('q2-4', 2, true)" data-correct="true">C. 同时返回 sum 和 mean 两列</div>
-                            <div class="quiz-option" onclick="selectOption('q2-4', 3, false)">D. 报错</div>
+                            <div class="quiz-option" onclick="selectOption('q2-4', 0, false, 'C')">A. 只返回 sum</div>
+                            <div class="quiz-option" onclick="selectOption('q2-4', 1, false, 'C')">B. 只返回 mean</div>
+                            <div class="quiz-option" onclick="selectOption('q2-4', 2, true, 'C')" data-correct="true">C. 同时返回 sum 和 mean 两列</div>
+                            <div class="quiz-option" onclick="selectOption('q2-4', 3, false, 'C')">D. 报错</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2-4"></div>
                     </div>
 
                     <div class="quiz-card" id="quiz-q2-5">
                         <div class="quiz-question">5. 只选取销量最高的3个产品，应该使用？</div>
                         <div class="quiz-options">
-                            <div class="quiz-option" onclick="selectOption('q2-5', 0, false)">A. head(3)</div>
-                            <div class="quiz-option" onclick="selectOption('q2-5', 1, false)">B. tail(3)</div>
-                            <div class="quiz-option" onclick="selectOption('q2-5', 2, true)" data-correct="true">C. sort_values() 降序排序后使用 head(3)</div>
-                            <div class="quiz-option" onclick="selectOption('q2-5', 3, false)">D. sample(3)</div>
+                            <div class="quiz-option" onclick="selectOption('q2-5', 0, false, 'C')">A. head(3)</div>
+                            <div class="quiz-option" onclick="selectOption('q2-5', 1, false, 'C')">B. tail(3)</div>
+                            <div class="quiz-option" onclick="selectOption('q2-5', 2, true, 'C')" data-correct="true">C. sort_values() 降序排序后使用 head(3)</div>
+                            <div class="quiz-option" onclick="selectOption('q2-5', 3, false, 'C')">D. sample(3)</div>
                         </div>
+                        <div class="quiz-answer" id="answer-q2-5"></div>
                     </div>
 
                     <button class="btn btn-primary" onclick="checkQuiz('final-quiz')" style="margin-top: 20px;">提交测试</button>
